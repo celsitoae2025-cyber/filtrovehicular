@@ -16,22 +16,36 @@
    El resto de la interfaz, incluidos los diálogos dinámicos, hereda esta escala. */
 @layer fv-lectura {
   @media screen {
-    body { font-size: var(--fv-letra-base) !important; }
+    body { --fv-rol-lectura: var(--fv-letra-base); }
     :where(body *):not(:where(svg, svg *, .cert-container, .cert-container *, .nv-puntos i)) {
-      font-size: inherit !important;
+      --fv-rol-lectura: initial;
     }
     :where(h1, h2, .modal-title, .cd-title, .rep-modal-titulo, .nv-fvc-titulo,
            .nv-navegadores-titulo, .mnt-title, #nvPortadaPrecio):not(.cert-container *) {
-      font-size: var(--fv-letra-titulo) !important;
+      --fv-rol-lectura: var(--fv-letra-titulo);
     }
     :where(button, input, select, textarea, h3, h4, .fv-wordmark):not(.cert-container *) {
-      font-size: var(--fv-letra-base) !important;
+      --fv-rol-lectura: var(--fv-letra-base);
     }
     :where(small, figcaption, label, .field-hint, .nv-footer-links, .nv-footer-links button, .nv-puerta-legal,
            .nv-nota-legal, .nv-portada-filtro-error, .wa-menu-title, .mnt-footer,
            .fv-verificar .pie, .fv-citv .main-header h1, .fv-citv .main-footer):not(.cert-container *) {
-      font-size: var(--fv-letra-auxiliar) !important;
+      --fv-rol-lectura: var(--fv-letra-auxiliar);
     }
-    :where(input, textarea)::placeholder { font-size: inherit !important; }
+    /* La portada pública de escritorio usa la escala de redisenio-acceso.css. */
+    :where(body:not(:has(> #nvPuerta:not([hidden], .es-encima)))) {
+      &, & :not(:where(svg, svg *, .cert-container, .cert-container *, .nv-puntos i)) {
+        font-size: var(--fv-rol-lectura, inherit) !important;
+      }
+      & :where(input, textarea)::placeholder { font-size: inherit !important; }
+    }
+    @media (max-width: 800px), (max-width: 960px) and (max-height: 520px) {
+      :where(body:has(> #nvPuerta:not([hidden], .es-encima))) {
+        &, & :not(:where(svg, svg *, .cert-container, .cert-container *, .nv-puntos i)) {
+          font-size: var(--fv-rol-lectura, inherit) !important;
+        }
+        & :where(input, textarea)::placeholder { font-size: inherit !important; }
+      }
+    }
   }
 }
