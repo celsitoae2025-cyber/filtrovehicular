@@ -1038,7 +1038,6 @@ body.nv-body #nvFvcDialogo #nvFvcPlaca:is(:focus, :focus-visible) {
 .nv-body .wa-fab:hover { background: var(--ui-wa-hover) !important; }
 .nv-body .wa-fab-icon { width: 28px; height: 28px; }
 .nv-body .wa-menu { border: 1px solid var(--ui-line); border-radius: 11px; background: #ffffff; }
-.nv-body .wa-menu-opcion.es-asesor { color: #147d3a; }
 .nv-body .nv-tramite[data-wa-msg] svg { color: var(--ui-ink); }
 .nv-body .nv-fvc-acciones button[type="submit"],
 .nv-body #nvLibreIr:not(.es-inactivo) {
@@ -1179,7 +1178,6 @@ body.nv-body #nvFvcDialogo #nvFvcPlaca:is(:focus, :focus-visible) {
   .nv-body .nv-abajo a svg { width: 17px; height: 17px; stroke-width: 1.7; }
   .nv-body .nv-abajo a.es-activo { background: #eeeeee !important; color: #1b1b1b !important; font-weight: 600; }
   .nv-body .wa-fab { right: 14px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-  .nv-body .wa-menu { right: 14px; bottom: calc(140px + env(safe-area-inset-bottom, 0px)); width: min(300px, calc(100vw - 28px)); }
   .nv-body .nv-sunarp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .nv-body .nv-sunarp-tarjeta img { height: 102px; padding: 10px; }
   .nv-body .nv-sunarp-tarjeta > span { min-height: 44px; }

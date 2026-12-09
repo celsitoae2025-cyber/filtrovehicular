@@ -770,7 +770,6 @@ body.nv-body #nvApp .nv-menu-ir { margin-left: auto; }
   body.nv-body #nvApp .nv-abajo a.es-activo :is(span,svg) { background: transparent !important; color: inherit !important; }
   body.nv-body #nvApp .nv-abajo svg { width: 21px; height: 21px; }
   body.nv-body:has(#nvApp:not([hidden])) .wa-fab { right: 8px; bottom: calc(13px + env(safe-area-inset-bottom,0px)); width: 44px; height: 44px; }
-  body.nv-body:has(#nvApp:not([hidden])) .wa-menu { right: 8px; bottom: calc(80px + env(safe-area-inset-bottom,0px)); max-width: calc(100vw - 16px); max-height: calc(100dvh - 96px - env(safe-area-inset-bottom,0px)); overflow-y: auto; }
   body.nv-body #nvApp [data-pantalla=cuenta]:not([hidden]) { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width:700px) {

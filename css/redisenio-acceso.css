@@ -66,6 +66,7 @@ body.nv-body #nvPuerta#nvPuerta:not(.es-encima) :is(
 #nvPuerta:not(.es-encima) .nv-site-main { display: block; flex: 1 0 auto; width: 100%; }
 #nvPuerta:not(.es-encima) .nv-site-entry {
   display: grid;
+  background: var(--puerta-oscuro);
   grid-template-columns: minmax(0, 1fr) var(--puerta-ancho-acceso);
   grid-template-rows: auto 1fr;
   grid-template-areas: "cabecera cuenta" "portada cuenta";
@@ -238,7 +239,7 @@ body.nv-body #nvPuerta:is(.es-acceso-limpio, .es-cuenta-ayuda):not([hidden]):not
   grid-area: cuenta;
   padding: 32px clamp(22px, 3vw, 74px) !important;
   overflow: visible !important;
-  background: #f7f8f9 !important;
+  background: var(--puerta-oscuro) !important;
 }
 #nvPuerta:not(.es-encima) .nv-puerta-cuenta {
   display: block !important;
@@ -276,29 +277,19 @@ body.nv-body #nvPuerta:is(.es-acceso-limpio, .es-cuenta-ayuda):not([hidden]):not
   background: #fff !important;
   box-shadow: 0 18px 48px rgb(0 0 0 / .045);
 }
-#nvPuerta:not(.es-encima) :is(.nv-auth-identidad-mobile, .nv-auth-navegacion-mobile, .nv-auth-fvc-mobile-wrap) { display: none !important; }
-#nvPuerta:not(.es-encima) #nvPuertaTabs:not([hidden]) {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  padding: 0;
-  border-radius: 0 !important;
-  background: transparent;
+#nvPuerta:not(.es-encima) :is(.nv-auth-identidad-mobile, .nv-auth-fvc-mobile-wrap) { display: none !important; }
+#nvPuerta .nv-cambio-cuenta {
+  margin: 0;
+  color: var(--puerta-texto-secundario);
+  line-height: 1.5;
+  text-align: center;
 }
-#nvPuerta:not(.es-encima) #nvPuertaTabs .nv-auth-tab {
-  min-height: 44px;
-  padding: 6px 4px 14px;
-  border: 0;
-  border-bottom: 2px solid #e1e4e6;
-  border-radius: 0 !important;
-  background: transparent;
-  color: #535b60;
-  white-space: normal;
-}
-#nvPuerta:not(.es-encima) #nvPuertaTabs .nv-auth-tab[aria-selected="true"] {
-  border-color: var(--puerta-oscuro);
+#nvPuerta .nv-cambio-cuenta a {
+  display: inline-block;
   color: var(--puerta-oscuro);
-  font-weight: 700;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }
 #nvPuerta .nv-login-resumen { margin: 8px 0; text-align: left; color: #535b60; line-height: 1.5; }
 
@@ -467,6 +458,12 @@ body.nv-body #nvPuerta:is(.es-acceso-limpio, .es-cuenta-ayuda):not([hidden]):not
   white-space: normal;
 }
 #nvPuerta:not(.es-encima) .nv-footer-links :is(a, button):hover { text-decoration: underline; }
+#nvPuerta:not(.es-encima) :is(.nv-footer-links, #nvRegistro) a[data-modal="terms"],
+body.auth-locked #termsTitle {
+  font-weight: 700;
+  font-style: normal;
+  text-transform: none;
+}
 body.auth-locked :is(#termsModal, #cookiesModal) { z-index: 500; }
 body.auth-locked :is(#termsModal, #cookiesModal) .modal-body {
   min-height: 0;
@@ -544,6 +541,10 @@ body.auth-locked:has(#nvPuerta.es-encima:not([hidden])) :is(.wa-fab, .wa-menu, .
   #nvPuerta.es-login-abierto:not(.es-encima) #nvAuthShell {
     padding-block: 32px !important;
   }
+  #nvPuerta.es-login-abierto.es-acceso-limpio:not(.es-encima) #nvAuthShell {
+    min-height: 77svh !important;
+    justify-content: center;
+  }
   #nvPuerta .nv-site-info-inner { grid-template-columns: minmax(0, 1fr); }
   #nvPuerta .nv-info-how { padding-bottom: 0; }
   #nvPuerta .nv-info-legal { flex-wrap: wrap; }
@@ -563,6 +564,14 @@ body.auth-locked:has(#nvPuerta.es-encima:not([hidden])) :is(.wa-fab, .wa-menu, .
   }
   #nvPuerta:not(.es-encima) .nv-footer-links :focus-visible {
     outline-color: var(--puerta-amarillo);
+  }
+}
+@media (max-width: 380px) {
+  #nvPuerta:not(.es-encima) .nv-footer-links {
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto auto;
+    gap: 8px;
+    text-align: center;
   }
 }
 @media (max-height: 650px) {

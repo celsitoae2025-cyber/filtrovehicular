@@ -54,7 +54,7 @@
      resultados, que pinta ese motor. css/nueva.css va la última y manda.
 ============================================================ -->
 
-<link rel="stylesheet" href="css/components.css?v=24">
+<link rel="stylesheet" href="css/components.css?v=25">
 <link rel="stylesheet" href="css/views.css?v=125">
 <link rel="stylesheet" href="css/overlays.css?v=16">
 <link rel="stylesheet" href="css/polish.css?v=11">
@@ -68,10 +68,10 @@
 <link rel="stylesheet" href="css/nueva.css?v=124">
 <link rel="stylesheet" href="css/puerta-entrada.css?v=30">
 <link rel="stylesheet" href="css/sistema-visual.css?v=11">
-<link rel="stylesheet" href="css/interfaz-tipografia.css?v=22">
-<link rel="stylesheet" href="css/plataforma.css?v=41">
+<link rel="stylesheet" href="css/interfaz-tipografia.css?v=23">
+<link rel="stylesheet" href="css/plataforma.css?v=42">
 <link rel="stylesheet" href="css/resultados-texto.css?v=3">
-<link rel="stylesheet" href="css/redisenio-acceso.css?v=25">
+<link rel="stylesheet" href="css/redisenio-acceso.css?v=27">
 </head>
 <body class="nv-body">
 
@@ -189,16 +189,6 @@
           <span class="fv-wordmark-line" aria-hidden="true">Vehicular<span class="fv-wordmark-plus">+</span></span>
         </span>
       </div>
-      <div class="nv-auth-tabs" id="nvPuertaTabs" role="tablist" aria-label="Acceso a la plataforma" hidden>
-        <button class="nv-auth-tab" type="button" id="nvAuthTabAcceso" role="tab" aria-controls="nvAcceso" aria-selected="true" tabindex="0" data-paso-ir="acceso">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5M10 16l4-4-4-4M14 12H3"/></svg>
-          <span>Iniciar sesión</span>
-        </button>
-        <button class="nv-auth-tab" type="button" id="nvAuthTabRegistro" role="tab" aria-controls="nvRegistro" aria-selected="false" tabindex="-1" data-paso-ir="registro">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 19c.7-3 2.8-4.7 6.2-4.7 2.1 0 3.7.7 4.8 2M19 8v6M16 11h6"/></svg>
-          <span>Regístrate</span>
-        </button>
-      </div>
 
     <div class="nv-auth-contenido">
   <form class="nv-puerta-caja" id="nvAcceso" data-paso="acceso" novalidate>
@@ -224,10 +214,10 @@
       <label class="nv-marcar"><input type="checkbox" name="remember" checked> Mantener sesión abierta</label>
       <p class="nv-error" id="nvAccesoError" role="alert" hidden></p>
       <button class="nv-cta nv-cta-bloque" type="submit" id="nvAccesoBtn"><span>Iniciar sesión</span></button>
+      <p class="nv-cambio-cuenta">¿Aún no tienes cuenta? <a href="?action=signup" data-paso-ir="registro">Regístrate</a></p>
       <div class="nv-acceso-captcha">
         <div class="nv-captcha auth-turnstile" id="nvTsAcceso" data-appearance="always"></div>
       </div>
-      <div class="nv-auth-navegacion-mobile"><a href="#" id="nvMobileCrearCuenta" data-paso-ir="registro">Crear cuenta</a></div>
     </div>
   </form>
 
@@ -257,13 +247,13 @@
       </div>
       <small class="nv-ayuda" id="nvRegistroClaveAyuda">8 o más caracteres, con mayúscula, minúscula, número y un símbolo.</small>
     </div>
-    <label class="nv-marcar"><input type="checkbox" name="terms"> <span>He leído y acepto las <a href="#terms" data-modal="terms">condiciones de uso</a></span></label>
+    <label class="nv-marcar"><input type="checkbox" name="terms"> <span>He leído y acepto los <a href="#termsModal" data-modal="terms">términos y condiciones</a></span></label>
     <div class="nv-acceso-captcha">
       <div class="nv-captcha auth-turnstile" id="nvTsRegistro"></div>
     </div>
     <p class="nv-error" id="nvRegistroError" role="alert" hidden></p>
     <button class="nv-cta nv-cta-bloque" type="submit" id="nvRegistroBtn"><span>Crear cuenta</span></button>
-    <div class="nv-auth-navegacion-mobile"><a href="#" id="nvMobileEntrar" data-paso-ir="acceso">Ya tengo cuenta</a></div>
+    <p class="nv-cambio-cuenta">¿Ya tienes cuenta? <a href="?action=login" data-paso-ir="acceso">Inicia sesión</a></p>
   </form>
 
   <form class="nv-puerta-caja" id="nvVerificar" data-paso="verificar" novalidate hidden>
@@ -375,7 +365,7 @@
   <footer class="nv-site-footer">
     <div class="nv-footer-brand">Plataforma Filtro Vehicular<span class="fv-wordmark-plus">+</span></div>
     <nav class="nv-footer-links" aria-label="Información legal y compatibilidad">
-      <a href="#termsModal" data-modal="terms" aria-label="Términos y condiciones" aria-haspopup="dialog" aria-controls="termsModal">Términos<span class="nv-pie-detalle">&nbsp;y condiciones</span></a>
+      <a href="#termsModal" data-modal="terms" aria-haspopup="dialog" aria-controls="termsModal">Términos y condiciones</a>
       <a href="#cookiesModal" data-modal="cookies" aria-label="Política de cookies" aria-haspopup="dialog" aria-controls="cookiesModal"><span class="nv-pie-detalle">Política de&nbsp;</span><span class="nv-pie-cookies">cookies</span></a>
       <button class="nv-navegadores-trigger" type="button" data-navegadores-abrir aria-label="Navegadores compatibles" aria-haspopup="dialog" aria-controls="nvNavegadoresDialog">Navegadores<span class="nv-pie-detalle">&nbsp;compatibles</span></button>
     </nav>
@@ -935,9 +925,8 @@
 <!-- ── Soporte por WhatsApp ─────────────────────────────────────
      El botón abre las seis opciones; cada una le escribe al bot pidiendo
      esa opción directa (js/modules/whatsapp-support.js). -->
-<div class="wa-backdrop" id="waBackdrop" hidden></div>
-<div class="wa-menu" id="waMenu" role="menu" aria-label="Opciones de soporte" hidden></div>
-<button class="wa-fab" type="button" id="waSupport" aria-haspopup="true" aria-expanded="false" aria-controls="waMenu" aria-label="Contactar por WhatsApp">
+<dialog class="wa-menu" id="waMenu" aria-labelledby="waMenuTitulo"></dialog>
+<button class="wa-fab" type="button" id="waSupport" aria-haspopup="dialog" aria-expanded="false" aria-controls="waMenu" aria-label="Contactar por WhatsApp">
   <svg class="wa-fab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
 </button>
 
@@ -952,7 +941,7 @@
 <script src="js/shared/turnstile.js?v=11"></script>
 <script src="js/shared/interior-icons.js?v=3"></script>
 <script src="js/nueva/nucleo.js?v=32"></script>
-<script src="js/nueva/acceso.js?v=34"></script>
+<script src="js/nueva/acceso.js?v=35"></script>
 <script src="js/nueva/galeria-portada.js?v=4"></script>
 <script src="js/shared/credit-packages.js?v=1"></script>
 <script src="js/nueva/planes-portada.js?v=2"></script>
@@ -1006,7 +995,7 @@
      el aviso de pago acreditado, el soporte por WhatsApp, los carteles,
      el aviso a clientes, el cierre por inactividad y la instalación. -->
 <script src="js/modules/payment-watcher.js?v=3"></script>
-<script src="js/modules/whatsapp-support.js?v=5"></script>
+<script src="js/modules/whatsapp-support.js?v=6"></script>
 <script src="js/modules/carteles.js?v=2"></script>
 <script src="js/modules/aviso-clientes.js?v=8"></script>
 <script src="js/modules/idle-logout.js?v=2"></script>

@@ -23,17 +23,6 @@
 
   function $(id) { return document.getElementById(id); }
 
-  function actualizarPestanas(paso, visible) {
-    var tabs = $('nvPuertaTabs');
-    if (!tabs) return;
-    tabs.hidden = !visible;
-    tabs.querySelectorAll('[role="tab"]').forEach(function (tab) {
-      var activo = visible && tab.dataset.pasoIr === paso;
-      tab.setAttribute('aria-selected', String(activo));
-      tab.tabIndex = activo ? 0 : -1;
-    });
-  }
-
   /* Cada formulario mantiene su verificación visible junto al botón de envío. */
   var CAPTCHA = {
     acceso: 'nvTsAcceso',
@@ -170,8 +159,6 @@
     $('nvPuertaVolver').hidden = !encima;
     document.querySelectorAll('#nvPuerta [data-solo-fuera]').forEach(function (el) { el.hidden = encima; });
 
-    var mostrarTabs = !encima && (paso === 'registro' || paso === 'acceso');
-    actualizarPestanas(paso, mostrarTabs);
     var accesoOcultoEnMovil = !encima && window.matchMedia('(max-width: 800px)').matches && !puerta.classList.contains('es-login-abierto');
     if (C.Turnstile && CAPTCHA[paso] && !accesoOcultoEnMovil) C.Turnstile.render(CAPTCHA[paso]);
     puerta.querySelector('.nv-auth-contenido').scrollTop = 0;
@@ -180,8 +167,7 @@
     if (encima || irACuenta || (pasoAnterior && pasoAnterior !== paso)) {
       var cuenta = $('nvCuentaAcceso');
       var titulo = activo.querySelector('.nv-auth-intro h2');
-      var tabActivo = mostrarTabs && $('nvPuertaTabs').contains(document.activeElement);
-      if (titulo && !tabActivo) {
+      if (titulo) {
         titulo.tabIndex = -1;
         titulo.focus({ preventScroll: true });
       }
@@ -498,23 +484,10 @@
 
     document.getElementById('nvPuerta').addEventListener('click', function (e) {
       var a = e.target.closest('[data-paso-ir]');
-      if (!a) return;
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       NV.verPuerta(a.dataset.pasoIr);
     });
-    var tabs = $('nvPuertaTabs');
-    if (tabs) {
-      tabs.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-        var actuales = Array.from(tabs.querySelectorAll('[role="tab"]'));
-        var indice = actuales.indexOf(document.activeElement);
-        if (indice < 0) return;
-        e.preventDefault();
-        var siguiente = actuales[(indice + (e.key === 'ArrowRight' ? 1 : actuales.length - 1)) % actuales.length];
-        NV.verPuerta(siguiente.dataset.pasoIr);
-        siguiente.focus();
-      });
-    }
     $('nvPuertaVolver').addEventListener('click', cerrarEncima);
     [['nvMostrarClave', 'nvAccesoClave'], ['nvMostrarClaveRegistro', 'nvRegistroClave']].forEach(function (par) {
       var boton = $(par[0]);

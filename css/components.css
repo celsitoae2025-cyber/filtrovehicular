@@ -569,33 +569,49 @@
   flex-shrink: 0;
 }
 
-/* ── Lista de opciones del FAB ──
-   Se abre encima del botón. Cada opción escribe al bot pidiendo ya
-   esa opción, para que el cliente no tenga que elegir dos veces.
-   En claro, con los mismos tokens que el resto de la interfaz. */
+/* Ayuda de WhatsApp, centrada en el área visible del navegador. */
 .wa-menu {
   position: fixed;
-  bottom: 152px;
-  right: 24px;
-  z-index: 451;
-  width: 268px;
-  display: flex;
-  flex-direction: column;
-  padding: 6px;
+  inset: 0;
+  margin: auto;
+  width: min(360px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
   background: var(--c-surface);
   border: 1px solid var(--c-border);
   border-radius: 14px;
 }
-.wa-menu[hidden] { display: none; }
-
+.wa-menu::backdrop {
+  background: rgb(13 16 19 / .48);
+  backdrop-filter: blur(5px);
+}
+.wa-menu-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 8px 10px;
+}
 .wa-menu-titulo {
   margin: 0;
-  padding: 8px 10px 10px;
-  font-size: var(--fs-xs);
+  color: var(--c-text);
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  color: var(--c-muted);
+}
+.wa-menu-cerrar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
 }
 
 /* Lista limpia: sin discos de colores, sin fondos por fila. Las opciones se
@@ -636,14 +652,17 @@
   transform: translateX(2px);
 }
 
-/* La ultima lleva a una persona: se marca en negrita, no con otro color. */
-.wa-menu-opcion.es-asesor .wa-menu-txt { font-weight: 700; }
-
-/* En escritorio el menú es un desplegable pegado al botón: no lleva fondo
-   ni botón de cerrar, que se sale con un clic fuera o con Escape. */
-.wa-backdrop,
-.wa-menu-cerrar,
-.wa-menu-asa { display: none; }
+#waMenu .wa-menu-opcion.es-asesor {
+  margin-top: 6px;
+  background: #0d1013;
+}
+#waMenu .es-asesor :is(.wa-menu-txt, .wa-menu-flecha) {
+  color: #ffcd11;
+  font-weight: 700;
+  opacity: 1;
+}
+#waMenu .es-asesor:is(:hover, :focus-visible) { background: #252a30; }
+body.wa-abierto { overflow: hidden; }
 
 @media (max-width: 768px) {
   .wa-fab {
@@ -673,67 +692,6 @@
   }
   .wa-fab-icon { width: 30px; height: 30px; }
 
-  /* ── En móvil el menú deja de ser un desplegable y pasa a ser un modal:
-     hoja inferior sobre el contenido desenfocado. En una pantalla de
-     teléfono un desplegable colgando del botón queda apretado y se toca
-     mal; a pantalla completa las seis opciones se leen y se pulsan bien. */
-  .wa-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 460;
-    background: rgb(27 27 27 / .45);
-    -webkit-backdrop-filter: blur(7px);
-    backdrop-filter: blur(7px);
-  }
-  .wa-backdrop[hidden] { display: none; }
-
-  .wa-menu {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    width: auto;
-    z-index: 470;
-    gap: 4px;
-    padding: 4px 12px 12px;
-    border-radius: 14px;
-  }
-
-  /* Asa superior: la señal de "esto se cierra deslizando" que la gente ya
-     reconoce de las hojas inferiores del sistema. */
-  .wa-menu-asa {
-    display: block;
-    width: 38px;
-    height: 4px;
-    margin: 8px auto 4px;
-    border-radius: 2px;
-    background: var(--c-border);
-  }
-
-  .wa-menu-cabecera {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 2px 0 6px;
-  }
-  .wa-menu-titulo { flex: 1; padding: 0; font-size: 15px; }
-
-  .wa-menu-cerrar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: var(--c-bg);
-    color: var(--c-text);
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-  }
 
   /* Objetivos de toque más grandes: en el teléfono se pulsa con el pulgar. */
   .wa-menu-opcion {
@@ -743,6 +701,4 @@
   }
   .wa-menu-flecha { width: 16px; height: 16px; }
 
-  /* Con el modal abierto no se scrollea lo de detrás. */
-  body.wa-abierto { overflow: hidden; }
 }
