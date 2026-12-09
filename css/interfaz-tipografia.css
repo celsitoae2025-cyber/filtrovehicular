@@ -10,9 +10,9 @@
   --ui-soft: #f5f5f5;
   --ui-wa: #25d366;
   --ui-wa-hover: #1fbd5b;
-  --fv-tipo-auxiliar: 12px;
-  --fv-tipo-base: 16px;
-  --fv-tipo-titulo: 22px;
+  --fv-tipo-auxiliar: var(--fv-letra-auxiliar);
+  --fv-tipo-base: var(--fv-letra-base);
+  --fv-tipo-titulo: var(--fv-letra-titulo);
   --fv-tipografia: "Inter", Arial, sans-serif;
   --fv-tinta: var(--ui-ink);
   --fv-texto-secundario: var(--ui-muted);

@@ -5,47 +5,52 @@ const vm = require('node:vm');
 const path = require('node:path');
 
 function account() {
-  const documentEvents = {}, windowEvents = {};
-  let focused = null;
-  const element = () => {
-    const classes = new Set();
-    return { hidden: false, disabled: false, dataset: {}, textContent: '', attributes: {}, events: {},
-      classList: { contains: n => classes.has(n), toggle: (n, on) => on ? classes.add(n) : classes.delete(n) },
-      setAttribute(n, v) { this.attributes[n] = v; }, removeAttribute(n) { delete this.attributes[n]; },
+  const windowEvents = {};
+  function element() {
+    return { hidden: false, dataset: {}, textContent: '', attributes: {}, events: {}, children: [],
+      setAttribute(n, v) { this.attributes[n] = v; },
       addEventListener(n, fn) { (this.events[n] ||= []).push(fn); },
-      focus() { focused = this; }, contains(el) { return this === el; },
+      appendChild(node) { this.children.push(node); },
+      closest() { return null; }
     };
-  };
-  const ids = Object.fromEntries(['nvAvatar','nvYoMenu','nvYoNombre','nvYoCorreo','nvAvatarGrande','nvYoAccionSaldo'].map(id => [id, element()]));
-  const menuAvatar = element(), saldo = element(), units = element();
-  const items = [element(), element(), element(), element()];
-  const menu = ids.nvYoMenu;
-  menu.hidden = true;
-  menu.querySelectorAll = () => items;
-  menu.contains = el => el === menu || items.includes(el);
-  items.forEach(el => { el.closest = () => el.hidden ? el : menu.hidden ? menu : null; });
+  }
+  const ids = Object.fromEntries(['nvAvatar', 'nvAbrirMenu', 'nvPanelCuenta', 'nvPanelSecciones',
+    'nvNavegacionPlantilla', 'nvYoNombre', 'nvYoCorreo', 'nvYoTelefono', 'nvYoPlan',
+    'nvAvatarGrande', 'nvYoAccionSaldo'].map(id => [id, element()]));
+  const menuAvatar = element(), saldo = element(), units = element(), sidebar = element();
+  const categorias = { open: false };
+  sidebar.querySelector = () => categorias;
+  const emit = (el, type, event = {}) => (el.events[type] || []).forEach(fn => fn(event));
+  const panel = ids.nvPanelCuenta;
+  panel.open = false;
+  panel.showModal = () => { panel.open = true; };
+  panel.close = () => { panel.open = false; emit(panel, 'close'); };
+  panel.getBoundingClientRect = () => ({ left: 72, top: 0, right: 392, bottom: 844 });
+  ids.nvNavegacionPlantilla.content = { cloneNode: () => element() };
   const doc = {
-    get activeElement() { return focused; },
     getElementById: id => ids[id] || null,
+    querySelector: selector => selector === '#nvApp .nv-lado' ? sidebar : null,
     querySelectorAll: selector => ({ '[data-avatar-iniciales]': [ids.nvAvatar, menuAvatar, ids.nvAvatarGrande], '[data-saldo]': [saldo], '[data-saldo-uni]': [units] })[selector] || [],
-    addEventListener(n, fn) { (documentEvents[n] ||= []).push(fn); },
+    addEventListener() {}
   };
   const window = { Consultia: {}, addEventListener(n, fn) { (windowEvents[n] ||= []).push(fn); } };
   const context = vm.createContext({ window, document: doc, console, location: new URL('https://example.test/app#consultar'), history: {} });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/nueva/nucleo.js'), 'utf8'), context);
   const NV = window.Consultia.NV;
   NV.conectarMenuCuenta();
-  const emit = (el, type, event = {}) => (el.events[type] || []).forEach(fn => fn({ preventDefault() {}, stopPropagation() {}, ...event }));
-  return { NV, ids, items, menuAvatar, saldo, units, emit, documentEvents, windowEvents, get focused() { return focused; } };
+  return { NV, ids, panel, sidebar, menuAvatar, saldo, units, emit };
 }
 
 test('la identidad se muestra completa y las iniciales coinciden en los tres avatares', () => {
   const s = account();
   s.NV.usuario = { email: 'juan.de.villar@correo.com' };
-  s.NV.perfil = { full_name: 'Juan de Villar' };
+  s.NV.perfil = { full_name: 'Juan de Villar', phone: '999000111' };
   s.NV.pintarIdentidad();
   assert.equal(s.ids.nvYoNombre.textContent, 'Juan de Villar');
   assert.equal(s.ids.nvYoCorreo.textContent, 'juan.de.villar@correo.com');
+  assert.match(s.ids.nvYoTelefono.textContent, /999000111/);
+  assert.equal(s.ids.nvYoTelefono.hidden, false);
+  assert.equal(s.ids.nvYoPlan.textContent, 'Plan · Créditos');
   for (const el of [s.ids.nvAvatar, s.menuAvatar, s.ids.nvAvatarGrande]) assert.equal(el.textContent, 'JV');
   s.NV.perfil.full_name = 'María Rivera';
   s.NV.pintarIdentidad();
@@ -64,6 +69,7 @@ test('sin nombre de perfil usa los datos disponibles sin dejar la cabecera vací
   s.NV.usuario = null;
   s.NV.pintarIdentidad();
   assert.equal(s.ids.nvYoNombre.textContent, 'Mi cuenta');
+  assert.equal(s.ids.nvYoTelefono.hidden, true);
 });
 
 test('saldo ilimitado ofrece Ver pagos y un saldo por créditos ofrece Recargar', () => {
@@ -80,44 +86,34 @@ test('saldo ilimitado ofrece Ver pagos y un saldo por créditos ofrece Recargar'
   assert.equal(s.ids.nvYoAccionSaldo.textContent, 'Recargar');
 });
 
-test('abre con teclado y las flechas omiten opciones ocultas', () => {
+test('la hamburguesa abre el diálogo y refleja el cierre nativo', () => {
   const s = account();
-  s.items[2].hidden = true;
-  s.emit(s.ids.nvAvatar, 'keydown', { key: 'ArrowDown' });
-  assert.equal(s.ids.nvYoMenu.hidden, false);
-  assert.equal(s.ids.nvAvatar.attributes['aria-expanded'], 'true');
-  assert.equal(s.focused, s.items[0]);
-  s.emit(s.ids.nvYoMenu, 'keydown', { key: 'End' });
-  assert.equal(s.focused, s.items[3]);
-  s.emit(s.ids.nvYoMenu, 'keydown', { key: 'ArrowUp' });
-  assert.equal(s.focused, s.items[1]);
-  s.emit(s.ids.nvYoMenu, 'keydown', { key: 'Home' });
-  assert.equal(s.focused, s.items[0]);
+  s.emit(s.ids.nvAbrirMenu, 'click');
+  assert.equal(s.panel.open, true);
+  assert.equal(s.ids.nvAbrirMenu.attributes['aria-expanded'], 'true');
+  s.panel.close();
+  assert.equal(s.ids.nvAbrirMenu.attributes['aria-expanded'], 'false');
+  s.emit(s.ids.nvAvatar, 'click');
+  assert.equal(s.panel.open, false);
 });
 
-test('Escape cierra el menú y devuelve el foco al avatar', () => {
+test('el panel conserva los clics internos y cierra al tocar el fondo o elegir un destino', () => {
   const s = account();
-  s.emit(s.ids.nvAvatar, 'click', { detail: 0 });
-  assert.equal(s.focused, s.items[0]);
-  s.documentEvents.keydown.forEach(fn => fn({ key: 'Escape' }));
-  assert.equal(s.ids.nvYoMenu.hidden, true);
-  assert.equal(s.ids.nvAvatar.attributes['aria-expanded'], 'false');
-  assert.equal(s.focused, s.ids.nvAvatar);
+  s.emit(s.ids.nvAbrirMenu, 'click');
+  const click = (target, x) => s.emit(s.panel, 'click', { target, clientX: x, clientY: 20 });
+  click(s.panel, 130);
+  assert.equal(s.panel.open, true);
+  click(s.panel, 16);
+  assert.equal(s.panel.open, false);
+  s.emit(s.ids.nvAbrirMenu, 'click');
+  click({ closest: () => ({ href: '#cuenta' }) }, 130);
+  assert.equal(s.panel.open, false);
 });
 
-test('cierra al salir con Tab, tocar fuera o elegir un destino', () => {
+test('el menú y la barra lateral se inicializan una sola vez', () => {
   const s = account();
-  const open = () => s.emit(s.ids.nvAvatar, 'click', { detail: 1 });
-  open();
-  s.emit(s.ids.nvYoMenu, 'focusout', { relatedTarget: {} });
-  assert.equal(s.ids.nvYoMenu.hidden, true);
-  open();
-  s.documentEvents.click.forEach(fn => fn({ target: {}, button: 1 }));
-  assert.equal(s.ids.nvYoMenu.hidden, true);
-  open();
-  s.emit(s.ids.nvYoMenu, 'click', { target: { closest: () => s.items[1] } });
-  assert.equal(s.ids.nvYoMenu.hidden, true);
   s.NV.conectarMenuCuenta();
-  open();
-  assert.equal(s.ids.nvYoMenu.hidden, false, 'la reconexión no duplica los eventos');
+  assert.equal(s.ids.nvAbrirMenu.events.click.length, 1);
+  assert.equal(s.sidebar.children.length, 1);
+  assert.equal(s.ids.nvPanelSecciones.children.length, 1);
 });

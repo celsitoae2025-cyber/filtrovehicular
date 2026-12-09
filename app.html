@@ -61,19 +61,28 @@
 <link rel="stylesheet" href="css/combo.css?v=6">
 <link rel="stylesheet" href="css/botones.css?v=7">
 <!-- El aviso de mantenimiento: el mismo de app.html -->
-<link rel="stylesheet" href="css/maintenance.css?v=25">
+<link rel="stylesheet" href="css/maintenance.css?v=26">
 <!-- La ventana de carteles y el aviso a clientes: los mismos de siempre. -->
 <link rel="stylesheet" href="css/carteles.css?v=5">
 <link rel="stylesheet" href="css/aviso-clientes.css?v=20">
 <link rel="stylesheet" href="css/nueva.css?v=124">
 <link rel="stylesheet" href="css/puerta-entrada.css?v=30">
 <link rel="stylesheet" href="css/sistema-visual.css?v=11">
-<link rel="stylesheet" href="css/interfaz-tipografia.css?v=23">
-<link rel="stylesheet" href="css/plataforma.css?v=42">
-<link rel="stylesheet" href="css/resultados-texto.css?v=3">
-<link rel="stylesheet" href="css/redisenio-acceso.css?v=27">
+<link rel="stylesheet" href="css/interfaz-tipografia.css?v=24">
+<link rel="stylesheet" href="css/plataforma.css?v=43">
+<link rel="stylesheet" href="css/resultados-texto.css?v=4">
+<link rel="stylesheet" href="css/redisenio-acceso.css?v=28">
+<link rel="stylesheet" href="css/interior-cliente.css?v=4">
+<link rel="stylesheet" href="css/escala-tipografica.css?v=1">
 </head>
 <body class="nv-body">
+<div id="nvCargaInicial" class="nv-carga-inicial" role="status" aria-live="polite">
+  <div class="nv-carga-marca">
+    <span class="fv-wordmark fv-wordmark--inverse" role="img" aria-label="Plataforma Filtro Vehicular+"><span class="fv-wordmark-line" aria-hidden="true">Plataforma Filtro</span><span class="fv-wordmark-line" aria-hidden="true">Vehicular<span class="fv-wordmark-plus">+</span></span></span>
+    <span class="nv-carga-linea" aria-hidden="true"></span>
+    <span>Abriendo la plataforma…</span>
+  </div>
+</div>
 
 <!-- ── Iconos ──────────────────────────────────────────────────
      Un solo color: el del texto que los rodea (currentColor), blanco
@@ -461,8 +470,11 @@
 
   <aside class="nv-lado" aria-label="Navegación principal">
     <a class="nv-marca" href="#consultar" data-inicio aria-label="Plataforma Filtro Vehicular Plus, volver al inicio"><span class="fv-wordmark" role="img" aria-label="Plataforma Filtro Vehicular+"><span class="fv-wordmark-line" aria-hidden="true">Plataforma Filtro</span><span class="fv-wordmark-line" aria-hidden="true">Vehicular<span class="fv-wordmark-plus">+</span></span></span></a>
-    <section class="nv-lado-grupo" aria-labelledby="nvPlataformaTitulo">
-      <span class="nv-lado-titulo nv-lado-titulo-principal" id="nvPlataformaTitulo">Tu plataforma</span>
+  </aside>
+
+  <template id="nvNavegacionPlantilla">
+    <section class="nv-lado-grupo">
+      <h2 class="nv-lado-titulo nv-lado-titulo-principal">Tu plataforma</h2>
       <nav class="nv-lado-nav" aria-label="Tu plataforma">
         <a class="nv-nav" href="#resumen" data-ir="resumen"><svg><use href="#fv-resumen"/></svg><span>Resumen</span></a>
         <a class="nv-nav" href="#consultar" data-ir="consultar"><svg><use href="#fv-consultar"/></svg><span>Consultar</span></a>
@@ -473,13 +485,13 @@
       </nav>
     </section>
 
-    <section class="nv-categorias-lado" aria-labelledby="nvCategoriasLadoTitulo">
-      <h2 class="nv-lado-titulo" id="nvCategoriasLadoTitulo">Categorías de consulta</h2>
-      <nav class="nv-categorias-lado-lista" id="nvCategoriasLado" aria-label="Categorías de consulta"></nav>
-    </section>
+    <details class="nv-categorias-lado">
+      <summary class="nv-lado-titulo">Categorías de consulta</summary>
+      <nav class="nv-categorias-lado-lista" aria-label="Categorías de consulta"></nav>
+    </details>
 
-    <section class="nv-lado-grupo" aria-labelledby="nvGratuitasLadoTitulo">
-      <span class="nv-lado-titulo" id="nvGratuitasLadoTitulo">Consultas gratuitas</span>
+    <section class="nv-lado-grupo">
+      <h2 class="nv-lado-titulo">Consultas gratuitas</h2>
       <nav class="nv-lado-nav" aria-label="Consultas gratuitas">
         <a class="nv-nav" href="#regiones" data-ir="regiones"><svg><use href="#fv-region"/></svg><span>Infracciones por regiones</span></a>
       </nav>
@@ -487,47 +499,18 @@
 
     <a class="nv-nav nv-nav-admin" href="admin.html" data-solo-admin hidden><svg><use href="#fv-admin"/></svg><span>Administración</span></a>
 
-  </aside>
+  </template>
 
   <div class="nv-principal">
     <header class="nv-barra">
       <div class="nv-barra-principal">
-        <a class="nv-inicio" id="nvInicio" href="#consultar" data-inicio aria-label="Volver al inicio" title="Volver al inicio" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6-5 5 5 5M4 11h9.5a5.5 5.5 0 0 1 5.5 5.5V18"/></svg></a>
-        <h1 class="nv-barra-titulo" id="nvTitulo" tabindex="-1">Consultar</h1>
+        <a class="nv-avatar" id="nvAvatar" data-avatar-iniciales href="#cuenta" aria-label="Ver mi cuenta" title="Ver mi cuenta">—</a>
+        <a class="nv-inicio" id="nvInicio" href="#consultar" data-inicio aria-label="Volver al inicio" title="Volver al inicio" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></a>
       </div>
+      <h1 class="nv-barra-titulo" id="nvTitulo" tabindex="-1">Consultar</h1>
       <div class="nv-barra-acciones">
-        <a class="nv-barra-saldo" href="#pagos" aria-label="Ver saldo y recargar"><span>Saldo disponible</span><strong><span data-saldo>—</span> <small data-saldo-uni>créditos</small></strong></a>
-        <button type="button" class="nv-busqueda-toggle" id="nvAbrirBusqueda" aria-label="Buscar consultas" title="Buscar consultas" aria-controls="nvPanelBusqueda" aria-expanded="false" hidden><svg aria-hidden="true"><use href="#fv-consultar"/></svg></button>
-        <a class="nv-comprar" href="#pagos" aria-label="Comprar"><svg class="nv-comprar-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#fv-comprar"/></svg><span>Comprar</span></a>
-        <div class="nv-yo">
-          <button class="nv-avatar" id="nvAvatar" data-avatar-iniciales type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="nvYoMenu" aria-label="Menú de la cuenta">—</button>
-          <div class="nv-yo-menu" id="nvYoMenu" role="menu" aria-label="Opciones de tu cuenta" hidden>
-            <div class="nv-yo-cab" role="presentation">
-              <span class="nv-yo-avatar" data-avatar-iniciales aria-hidden="true">—</span>
-              <div class="nv-yo-identidad">
-                <strong id="nvYoNombre">Mi cuenta</strong>
-                <span class="nv-yo-correo" id="nvYoCorreo"></span>
-                <span class="nv-yo-rol" id="nvYoRol" data-solo-admin hidden>Administrador</span>
-              </div>
-            </div>
-            <a class="nv-yo-saldo" href="#pagos" role="menuitem">
-              <span class="nv-yo-saldo-datos"><span>Saldo disponible</span><span class="nv-yo-saldo-cifra"><strong data-saldo>—</strong><em data-saldo-uni>créditos</em></span></span>
-              <span class="nv-yo-saldo-accion"><span id="nvYoAccionSaldo">Recargar</span><svg aria-hidden="true"><use href="#fv-ir"/></svg></span>
-            </a>
-            <a href="#historial" role="menuitem"><svg><use href="#fv-historial"/></svg><span>Historial</span></a>
-            <a href="#vehiculos" role="menuitem"><svg><use href="#fv-vehiculo"/></svg><span>Mis vehículos</span></a>
-            <a href="#cuenta" role="menuitem"><svg><use href="#fv-cuenta"/></svg><span>Mi cuenta</span></a>
-            <a href="admin.html" role="menuitem" data-solo-admin hidden><svg><use href="#fv-admin"/></svg><span>Administración</span></a>
-            <button type="button" role="menuitem" data-salir><svg><use href="#fv-salir"/></svg><span>Cerrar sesión</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="nv-barra-busqueda" id="nvPanelBusqueda" role="search" aria-label="Catálogo de consultas" hidden>
-        <div class="nv-busqueda">
-          <svg class="nv-busqueda-icono" aria-hidden="true"><use href="#fv-consultar"/></svg>
-          <input id="nvBuscarConsulta" type="search" autocomplete="off" placeholder="Buscar consulta o entidad" aria-label="Buscar consulta o entidad">
-          <button type="button" class="nv-busqueda-limpiar" id="nvLimpiarBusqueda" aria-label="Borrar búsqueda" title="Borrar búsqueda" hidden><svg aria-hidden="true"><use href="#fv-cerrar"/></svg></button>
-        </div>
+        <a class="nv-comprar" href="#pagos" aria-label="Comprar créditos" title="Comprar créditos"><svg class="nv-comprar-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#fv-comprar"/></svg></a>
+        <button id="nvAbrirMenu" class="nv-boton-menu" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="nvPanelCuenta" aria-label="Abrir menú de cuenta y navegación" title="Abrir menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </header>
 
@@ -545,6 +528,10 @@
 
         <div class="nv-explorar" id="nvExplorar">
           <div class="nv-explorar-cab">
+            <div class="nv-catalogo-intro">
+              <h2>Catálogo de consultas</h2>
+              <p>Elige un servicio según el dato que tienes. Puedes revisar su costo antes de consultar.</p>
+            </div>
             <details class="nv-categoria-menu" id="nvCategoriaMenu">
               <summary aria-controls="nvCategoriaPanel">
                 <strong id="nvCategoriaActual">Vehicular</strong>
@@ -561,7 +548,17 @@
           </div>
           <div class="nv-lista-cab">
             <h3 id="nvCatalogoTitulo">Consultas disponibles</h3>
-            <span id="nvCatalogoInfo" role="status" aria-live="polite"></span>
+            <div class="nv-lista-acciones">
+              <span id="nvCatalogoInfo" role="status" aria-live="polite"></span>
+              <button type="button" class="nv-busqueda-toggle" id="nvAbrirBusqueda" aria-label="Buscar consultas" title="Buscar consultas" aria-controls="nvPanelBusqueda" aria-expanded="false"><svg aria-hidden="true"><use href="#fv-consultar"/></svg></button>
+            </div>
+          </div>
+          <div id="nvPanelBusqueda" role="search" aria-label="Catálogo de consultas" hidden>
+            <div class="nv-busqueda">
+              <svg class="nv-busqueda-icono" aria-hidden="true"><use href="#fv-consultar"/></svg>
+              <input id="nvBuscarConsulta" type="search" autocomplete="off" placeholder="Buscar consulta o entidad" aria-label="Buscar consulta o entidad">
+              <button type="button" class="nv-busqueda-limpiar" id="nvLimpiarBusqueda" aria-label="Borrar búsqueda" title="Borrar búsqueda" hidden><svg aria-hidden="true"><use href="#fv-cerrar"/></svg></button>
+            </div>
           </div>
           <button class="nv-reporte" type="button" id="ctaReporteBtn" hidden>
             <svg class="nv-reporte-ico" aria-hidden="true"><use href="#fv-reporte"/></svg>
@@ -569,7 +566,7 @@
             <span>Toda la placa en un PDF</span>
             <svg class="nv-reporte-flecha" aria-hidden="true"><use href="#fv-ir"/></svg>
           </button>
-          <div class="nv-catalogo" id="nvCatalogo"></div>
+          <div class="nv-catalogo" id="nvCatalogo"><p class="nv-carga-fila" role="status">Cargando el catálogo…</p></div>
         </div>
 
         <section class="nv-seleccion" id="nvConsultaSeleccion" aria-labelledby="nvSeleccionNombre" hidden>
@@ -748,7 +745,6 @@
       <section class="nv-pantalla" data-pantalla="pagos" hidden>
         <div class="nv-compra-intro">
           <div>
-            <span class="nv-compra-kicker">RECARGA DE CRÉDITOS</span>
             <h2>Compra créditos</h2>
             <p>Elige un paquete o una recarga personalizada.</p>
           </div>
@@ -764,6 +760,7 @@
             <h3>Paquetes</h3>
           </div>
           <div class="nv-paquetes" id="nvPaquetes"></div>
+          <p class="nv-carga-fila" id="nvCompraEspera" role="status" hidden>Abriendo el pago en Mercado Pago…</p>
         </div>
 
         <div class="nv-libre">
@@ -842,6 +839,24 @@
     <a href="#vehiculos" data-ir="vehiculos"><svg><use href="#fv-vehiculo"/></svg><span>Vehículos</span></a>
     <a href="#pagos" data-ir="pagos"><svg><use href="#fv-pagos"/></svg><span>Pagos</span></a>
   </nav>
+  <dialog class="nv-panel-cuenta" id="nvPanelCuenta" aria-labelledby="nvPanelCuentaTitulo">
+    <div class="nv-panel-cabecera">
+      <h2 id="nvPanelCuentaTitulo">Mi cuenta</h2>
+      <button type="button" id="nvCerrarMenu" class="nv-boton-menu" aria-label="Cerrar menú" autofocus><svg aria-hidden="true"><use href="#fv-cerrar"/></svg></button>
+    </div>
+    <div class="nv-panel-perfil">
+      <span class="nv-panel-iniciales" data-avatar-iniciales aria-hidden="true">—</span>
+      <div><strong id="nvYoNombre">Mi cuenta</strong><span id="nvYoCorreo"></span><span id="nvYoTelefono" hidden></span><span id="nvYoPlan"></span></div>
+    </div>
+    <a class="nv-panel-saldo" href="#pagos">
+      <span>Saldo disponible<strong><span data-saldo>—</span> <span data-saldo-uni>créditos</span></strong></span>
+      <span class="nv-panel-recargar"><span id="nvYoAccionSaldo">Recargar</span><svg aria-hidden="true"><use href="#fv-ir"/></svg></span>
+    </a>
+    <div id="nvPanelSecciones"></div>
+    <div class="nv-panel-pie" id="nvYoMenu">
+      <button type="button" data-salir><svg aria-hidden="true"><use href="#fv-salir"/></svg><span>Cerrar sesión</span></button>
+    </div>
+  </dialog>
 </div>
 
 <div class="nv-avisos" id="nvAvisos" aria-live="polite"></div>
@@ -940,7 +955,7 @@
 <script src="js/shared/auth.js?v=28"></script>
 <script src="js/shared/turnstile.js?v=11"></script>
 <script src="js/shared/interior-icons.js?v=3"></script>
-<script src="js/nueva/nucleo.js?v=32"></script>
+<script src="js/nueva/nucleo.js?v=35"></script>
 <script src="js/nueva/acceso.js?v=35"></script>
 <script src="js/nueva/galeria-portada.js?v=4"></script>
 <script src="js/shared/credit-packages.js?v=1"></script>
@@ -987,7 +1002,7 @@
 <script src="js/shared/vehicles.js?v=1"></script>
 <script src="js/shared/recent-results.js?v=2"></script>
 <script src="js/nueva/recientes.js?v=3"></script>
-<script src="js/nueva/pantallas.js?v=42"></script>
+<script src="js/nueva/pantallas.js?v=44"></script>
 <script src="js/nueva/nombres.js?v=2"></script>
 <script src="js/nueva/servicios.js?v=17"></script>
 
@@ -999,7 +1014,7 @@
 <script src="js/modules/carteles.js?v=2"></script>
 <script src="js/modules/aviso-clientes.js?v=8"></script>
 <script src="js/modules/idle-logout.js?v=2"></script>
-<script src="js/modules/instalar.js?v=8"></script>
+<script src="js/modules/instalar.js?v=9"></script>
 <!-- Modo mantenimiento: bloquea la página de consulta para todos los visitantes,
      también antes de iniciar sesión. El panel admin.html permanece accesible
      para gestionar la plataforma. -->

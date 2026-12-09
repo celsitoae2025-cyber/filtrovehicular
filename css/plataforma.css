@@ -17,9 +17,9 @@
   --pl-radio-control: 8px;
   --pl-radio-insignia: 4px;
   --pl-alto-control: 44px;
-  --pl-texto-auxiliar: 12px;
-  --pl-texto-base: 16px;
-  --pl-texto-titulo: 22px;
+  --pl-texto-auxiliar: var(--fv-letra-auxiliar);
+  --pl-texto-base: var(--fv-letra-base);
+  --pl-texto-titulo: var(--fv-letra-titulo);
 }
 
 /* La capa limita las prioridades heredadas de las hojas anteriores.
@@ -283,7 +283,7 @@ body.nv-body #nvApp .nv-categoria-lado[aria-pressed=true] { border-color: #3a3a3
 body.nv-body #nvApp .nv-categoria-lado[aria-pressed=true] svg { color: var(--pl-marca); }
 body.nv-body #nvApp .nv-categoria-lado:focus-visible { outline: 1px solid var(--pl-marca); outline-offset: -1px; }
 @media (min-width:901px) {
-  body.nv-body #nvApp .nv-lado { --nv-lado-fila: clamp(24px, calc((100dvh - 196px) / var(--nv-lado-cantidad, 17)), 44px); justify-content: space-between; overflow: hidden; padding-bottom: 8px; }
+  body.nv-body #nvApp .nv-lado { justify-content: flex-start; overflow-y: auto; padding-bottom: 16px; }
   body.nv-body #nvApp .nv-marca { padding: 14px 12px 10px; }
   body.nv-body #nvApp .nv-lado-titulo { margin: 10px 12px 4px; }
   body.nv-body #nvApp .nv-lado-titulo-principal { margin-top: 0; }
@@ -295,27 +295,8 @@ body.nv-body #nvApp .nv-categoria-lado:focus-visible { outline: 1px solid var(--
   body.nv-body #nvApp .nv-nav-admin { margin-top: 6px; }
   body.nv-body #nvApp #nvCategoriaMenu { display: none; }
   @layer fv-componentes-internos {
-    #nvApp .nv-lado :is(.nv-nav, .nv-categoria-lado) { min-height: var(--nv-lado-fila) !important; height: var(--nv-lado-fila) !important; padding: 2px 12px !important; font-size: 16px !important; line-height: 20px !important; }
+    #nvApp .nv-lado :is(.nv-nav, .nv-categoria-lado) { min-height: 44px !important; height: auto !important; padding: 8px 12px !important; font-size: var(--pl-texto-base) !important; line-height: 1.4 !important; }
   }
-}
-/* En ventanas bajas, ordenar las opciones en dos columnas para mantener fijo el menú. */
-@media (min-width:901px) and (max-height:620px) {
-  body.nv-body #nvApp .nv-lado { --nv-lado-fila-corta: clamp(24px, calc((100dvh - 180px) / 10), 32px); }
-  body.nv-body #nvApp :is(.nv-lado-nav[aria-label="Tu plataforma"], .nv-categorias-lado-lista) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  body.nv-body #nvApp .nv-nav { gap: 6px; }
-  body.nv-body #nvApp :is(.nv-nav, .nv-categoria-lado) svg { width: 16px; height: 16px; }
-  body.nv-body #nvApp .nv-categoria-lado { grid-template-columns: 16px minmax(0, 1fr); gap: 4px; }
-  @layer fv-componentes-internos {
-    #nvApp .nv-lado :is(.nv-nav, .nv-categoria-lado) { min-height: var(--nv-lado-fila-corta) !important; height: var(--nv-lado-fila-corta) !important; padding: 1px 5px !important; font-size: 12px !important; line-height: 14px !important; }
-  }
-}
-@media (min-width:901px) and (max-height:450px) {
-  @layer fv-componentes-internos {
-    #nvApp .nv-lado :is(.nv-nav, .nv-categoria-lado) { font-size: 11px !important; line-height: 12px !important; }
-  }
-}
-@media (min-width:901px) and (max-height:390px) {
-  body.nv-body #nvApp .nv-lado { overflow-y: auto; }
 }
 
 /* Cabecera, saldo y cuenta. */

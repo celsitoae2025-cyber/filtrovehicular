@@ -17,15 +17,16 @@
 <link rel="stylesheet" href="css/components.css?v=15">
 <link rel="stylesheet" href="css/overlays.css?v=15">
 <link rel="stylesheet" href="css/admin.css?v=27">
-<link rel="stylesheet" href="css/maintenance.css?v=25">
+<link rel="stylesheet" href="css/maintenance.css?v=26">
 <link rel="stylesheet" href="css/aviso-clientes.css?v=20">
 <link rel="stylesheet" href="css/estructura.css?v=25">
 <link rel="stylesheet" href="css/botones.css?v=7">
 <link rel="stylesheet" href="css/sistema-visual.css?v=11">
-<link rel="stylesheet" href="css/interfaz-tipografia.css?v=1">
-<link rel="stylesheet" href="css/plataforma.css?v=28">
-<link rel="stylesheet" href="css/administracion.css?v=3">
-<link rel="stylesheet" href="css/acceso-admin.css?v=1">
+<link rel="stylesheet" href="css/interfaz-tipografia.css?v=24">
+<link rel="stylesheet" href="css/plataforma.css?v=43">
+<link rel="stylesheet" href="css/administracion.css?v=5">
+<link rel="stylesheet" href="css/acceso-admin.css?v=2">
+<link rel="stylesheet" href="css/escala-tipografica.css?v=1">
 </head>
 <body class="fv-admin">
 
@@ -97,13 +98,15 @@
             <button class="btn-ghost ad-estado-config" type="button" data-admin-view="settings">Abrir configuración</button>
           </div>
         </details>
-        <div class="admin-user">
-          <span class="avatar" id="adminAvatar">AD</span>
-          <span id="adminUserName">Admin</span>
-        </div>
-        <button class="ad-salir" id="adminLogout" type="button" title="Cerrar sesión" aria-label="Cerrar sesión">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        </button>
+        <details class="ad-cuenta" id="adCuenta">
+          <summary aria-label="Mi cuenta de administración" title="Mi cuenta">
+            <span class="avatar" id="adminAvatar" aria-hidden="true">AD</span>
+          </summary>
+          <div class="ad-cuenta-panel">
+            <strong id="adminUserName">Admin</strong>
+            <button id="adminLogout" type="button"><svg aria-hidden="true"><use href="#fv-salir"/></svg>Cerrar sesión</button>
+          </div>
+        </details>
       </div>
     </header>
 
@@ -111,6 +114,7 @@
       <header class="ad-pagina">
         <h1 class="ad-cab-titulo" id="adVistaTitulo" tabindex="-1">Resumen</h1>
         <nav class="ad-fichas" id="adFichas" aria-label="Vistas de la sección" hidden></nav>
+        <select class="admin-select ad-selector-vista" id="adSelectorVista" aria-label="Vista de la sección" hidden></select>
       </header>
 
       <section class="admin-view" id="adminView-dashboard" aria-labelledby="adVistaTitulo">
@@ -119,11 +123,6 @@
             <span class="ad-cifra-rot">Consultas hoy</span>
             <strong id="adHoy">—</strong>
             <small id="adHoyPie">Cargando…</small>
-          </button>
-          <button type="button" class="ad-cifra" data-admin-view="consultas">
-            <span class="ad-cifra-rot">Usuarios activos</span>
-            <strong id="kpiActive">—</strong>
-            <small>Con consultas desde medianoche</small>
           </button>
           <button type="button" class="ad-cifra" data-admin-view="revenue">
             <span class="ad-cifra-rot">Ingresos del mes</span>
@@ -135,17 +134,27 @@
             <strong id="adUsuarios">—</strong>
             <small id="adUsuariosPie">Cargando…</small>
           </button>
-          <div class="ad-cifra">
-            <span class="ad-cifra-rot">Créditos en el sistema</span>
-            <strong id="adCreditos">—</strong>
-            <small id="adCreditosPie">Cargando…</small>
-          </div>
-          <div class="ad-cifra">
-            <span class="ad-cifra-rot">Ingresos totales</span>
-            <strong id="adIngresos">—</strong>
-            <small id="adIngresosPie">Cargando…</small>
-          </div>
         </div>
+        <details class="ad-indicadores">
+          <summary>Más indicadores</summary>
+          <div class="ad-cifras">
+            <button type="button" class="ad-cifra" data-admin-view="consultas">
+              <span class="ad-cifra-rot">Usuarios activos</span>
+              <strong id="kpiActive">—</strong>
+              <small>Con consultas desde medianoche</small>
+            </button>
+            <div class="ad-cifra">
+              <span class="ad-cifra-rot">Créditos en el sistema</span>
+              <strong id="adCreditos">—</strong>
+              <small id="adCreditosPie">Cargando…</small>
+            </div>
+            <div class="ad-cifra">
+              <span class="ad-cifra-rot">Ingresos totales</span>
+              <strong id="adIngresos">—</strong>
+              <small id="adIngresosPie">Cargando…</small>
+            </div>
+          </div>
+        </details>
 
         <div class="admin-panels">
           <div class="admin-panel">
@@ -344,10 +353,10 @@
                 <small class="field-hint">Otorga acceso por días además de los créditos</small>
               </div>
 
-              <div class="form-field">
-                <label for="addUserNote">Nota (opcional)</label>
-                <input type="text" id="addUserNote" class="input" placeholder="Ej: cliente VIP, requiere seguimiento...">
-              </div>
+              <details class="ad-dato-opcional">
+                <summary id="adNotaUsuario">Nota opcional</summary>
+                <input type="text" id="addUserNote" aria-labelledby="adNotaUsuario" class="input">
+              </details>
 
               <div class="form-buttons">
                 <button type="submit" class="btn btn-primary">Agregar</button>
@@ -393,8 +402,8 @@
               </div>
 
               <div class="form-field">
-                <label>Tipo de operación</label>
-                <div class="radio-group" id="recargaTipoGroup">
+                <span id="recargaTipoLabel">Tipo de operación</span>
+                <div class="radio-group" id="recargaTipoGroup" role="radiogroup" aria-labelledby="recargaTipoLabel">
                   <label class="radio-option">
                     <input type="radio" name="recargaTipo" value="creditos" checked>
                     <span>Solo créditos</span>
@@ -405,10 +414,9 @@
                   </label>
                   <label class="radio-option">
                     <input type="radio" name="recargaTipo" value="ambos">
-                    <span>Ambos (combo)</span>
+                    <span>Créditos y plan</span>
                   </label>
                 </div>
-                <small class="field-hint">Elige qué quieres asignar al usuario.</small>
               </div>
 
               <div class="form-field" id="recargaCreditosBlock">
@@ -433,7 +441,7 @@
               </div>
 
               <div class="form-field">
-                <label for="recargaMetodo">Cómo pagó</label>
+                <label for="recargaMetodo">Método de pago</label>
                 <select id="recargaMetodo" class="admin-select">
                   <option value="yape">Yape</option>
                   <option value="plin">Plin</option>
@@ -442,13 +450,13 @@
                   <option value="mercadopago">Mercado Pago</option>
                   <option value="otro">Otro</option>
                 </select>
-                <small class="field-hint">Queda guardado con la venta: es lo que luego cuadra la pestaña Compras.</small>
+                <small class="field-hint">Se registra en Compras.</small>
               </div>
 
-              <div class="form-field">
-                <label for="recargaMotivo">Motivo (opcional)</label>
-                <input type="text" id="recargaMotivo" class="input" placeholder="Regalo, compensación...">
-              </div>
+              <details class="ad-dato-opcional">
+                <summary id="adMotivoRecarga">Motivo de la recarga (opcional)</summary>
+                <input type="text" id="recargaMotivo" aria-labelledby="adMotivoRecarga" class="input">
+              </details>
 
               <div class="form-buttons">
                 <button type="submit" class="btn btn-primary">Abonar</button>
@@ -1118,7 +1126,7 @@
 <script src="js/admin/carteles.js?v=2"></script>
 <script src="js/modules/idle-logout.js?v=2"></script>
 <script src="js/admin/cabecera.js?v=6"></script>
-<script src="js/admin/main.js?v=31"></script>
+<script src="js/admin/main.js?v=32"></script>
 
 <script src="js/shared/interior-icons.js?v=3"></script>
 </body>

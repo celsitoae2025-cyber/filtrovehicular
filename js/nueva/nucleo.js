@@ -132,6 +132,10 @@
   };
 
   NV.esAdmin = function () { return !!(NV.perfil && NV.perfil.is_admin); };
+  NV.nombrePlan = function () {
+    var plan = NV.perfil && NV.perfil.subscription_tier;
+    return NV.esAdmin() ? 'Administrador' : (plan ? String(plan).replace(/_/g, ' ') : 'Créditos');
+  };
 
   NV.pintarIdentidad = function () {
     var usuario = NV.usuario || {};
@@ -145,7 +149,11 @@
     document.querySelectorAll('[data-avatar-iniciales]').forEach(function (el) { el.textContent = iniciales.toUpperCase(); });
     var nombreEl = $('nvYoNombre'); if (nombreEl) nombreEl.textContent = nombre;
     var correoEl = $('nvYoCorreo'); if (correoEl) correoEl.textContent = correo;
-    var avatar = $('nvAvatar'); if (avatar) avatar.setAttribute('aria-label', 'Menú de la cuenta de ' + nombre);
+    var telefono = $('nvYoTelefono');
+    telefono.textContent = perfil.phone ? 'Teléfono · ' + perfil.phone : '';
+    telefono.hidden = !perfil.phone;
+    $('nvYoPlan').textContent = NV.esAdmin() ? NV.nombrePlan() : 'Plan · ' + NV.nombrePlan();
+    $('nvAvatar').setAttribute('aria-label', 'Ver la cuenta de ' + nombre);
   };
 
   NV.pintarSaldo = function () {
@@ -203,8 +211,9 @@
       (!seleccion || seleccion.hidden) && (!resultado || resultado.hidden);
     inicio.hidden = enCatalogo;
     if (pantallaDelHash() === 'consultar') {
-      $('nvTitulo').textContent = enCatalogo && NV.nombreCategoriaActiva
-        ? NV.nombreCategoriaActiva() : 'Consultar';
+      var nombre = enCatalogo && NV.nombreCategoriaActiva ? NV.nombreCategoriaActiva() : 'Consultar';
+      if (seleccion && !seleccion.hidden) nombre = $('nvSeleccionNombre').textContent || nombre;
+      $('nvTitulo').textContent = nombre;
     }
     if (NV.actualizarBusquedaCatalogo) NV.actualizarBusquedaCatalogo(enCatalogo);
   };
@@ -352,9 +361,11 @@
   /* `auth-locked` en el body marca que se está en la puerta: el botón de
      instalar y el de WhatsApp lo miran. */
   function enseñarAcceso() {
+    if ($('nvPanelCuenta').open) $('nvPanelCuenta').close();
     $('nvApp').hidden = true;
     var puerta = $('nvPuerta');
     if (puerta.hidden) puerta.classList.remove('es-login-abierto');
+    puerta.inert = false;
     puerta.hidden = false;
     document.body.classList.add('auth-locked');
     if (NV.verPuerta) {
@@ -434,6 +445,19 @@
   var motorArrancado = false;
 
   async function entrarALaApp() {
+    var carga = $('nvCargaInicial');
+    var puerta = $('nvPuerta');
+    carga.hidden = false;
+    puerta.inert = true;
+    try {
+      await abrirPlataforma();
+    } finally {
+      carga.hidden = true;
+      puerta.inert = false;
+    }
+  }
+
+  async function abrirPlataforma() {
     await NV.cargarPerfil();
     if (!NV.usuario) { enseñarAcceso(); return; }
 
@@ -469,60 +493,36 @@
   NV.entrarALaApp = entrarALaApp;
 
 
-  /* ── El menú del avatar ───────────────────────────────────── */
-  /* Se abre con el avatar y se cierra al elegir algo, al tocar fuera o
-     con Escape. El foco vuelve al avatar al cerrar con teclado. */
+  /* El lateral y el panel de cuenta comparten los mismos destinos. */
   function conectarMenuYo() {
-    var boton = $('nvAvatar');
-    var menu = $('nvYoMenu');
-    if (!boton || !menu || boton.dataset.menuConectado) return;
+    var boton = $('nvAbrirMenu');
+    var panel = $('nvPanelCuenta');
+    if (boton.dataset.menuConectado) return;
     boton.dataset.menuConectado = '1';
-    function abrir(si) {
-      menu.hidden = !si;
-      boton.setAttribute('aria-expanded', String(si));
-      boton.classList.toggle('es-abierto', si);
-    }
-    function opciones() {
-      return Array.prototype.filter.call(menu.querySelectorAll('[role="menuitem"]'), function (el) {
-        return !el.disabled && !el.closest('[hidden]');
-      });
-    }
-    boton.addEventListener('click', function (e) {
-      e.stopPropagation();
-      abrir(menu.hidden);
-      if (!menu.hidden && e.detail === 0) { var items = opciones(); if (items[0]) items[0].focus(); }
+    var navegacion = $('nvNavegacionPlantilla').content;
+    var lateral = document.querySelector('#nvApp .nv-lado');
+    lateral.appendChild(navegacion.cloneNode(true));
+    lateral.querySelector('.nv-categorias-lado').open = true;
+    $('nvPanelSecciones').appendChild(navegacion.cloneNode(true));
+    boton.addEventListener('click', function () {
+      panel.showModal();
+      panel.scrollTop = 0;
+      boton.setAttribute('aria-expanded', 'true');
     });
-    boton.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      e.preventDefault();
-      abrir(true);
-      var items = opciones();
-      var destino = e.key === 'ArrowUp' ? items[items.length - 1] : items[0];
-      if (destino) destino.focus();
+    panel.addEventListener('close', function () {
+      boton.setAttribute('aria-expanded', String(panel.open));
     });
-    menu.addEventListener('keydown', function (e) {
-      if (['ArrowDown', 'ArrowUp', 'Home', 'End'].indexOf(e.key) === -1) return;
-      var items = opciones();
-      if (!items.length) return;
-      e.preventDefault();
-      var actual = items.indexOf(document.activeElement);
-      var siguiente = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 :
-        (actual + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
-      items[siguiente].focus();
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a,button')) {
+        panel.close();
+      } else if (e.target === panel) {
+        var borde = panel.getBoundingClientRect();
+        if (e.clientX < borde.left || e.clientX >= borde.right || e.clientY < borde.top || e.clientY >= borde.bottom) panel.close();
+      }
+    }, true);
+    window.addEventListener('hashchange', function () {
+      if (panel.open) panel.close();
     });
-    menu.addEventListener('focusout', function (e) {
-      if (!menu.contains(e.relatedTarget) && e.relatedTarget !== boton) abrir(false);
-    });
-    menu.addEventListener('click', function (e) {
-      if (e.target.closest('a, button')) abrir(false);
-    });
-    document.addEventListener('click', function (e) {
-      if (!menu.hidden && !menu.contains(e.target) && !boton.contains(e.target)) abrir(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !menu.hidden) { abrir(false); boton.focus(); }
-    });
-    window.addEventListener('hashchange', function () { abrir(false); });
   }
   NV.conectarMenuCuenta = conectarMenuYo;
 
@@ -532,7 +532,12 @@
     accesoIniciado = true;
     conectarAcceso();
     conectarMenuYo();
-    entrarALaApp();
+    entrarALaApp().catch(function () {
+      enseñarAcceso();
+      var error = $('nvAccesoError');
+      error.textContent = 'No se pudo abrir la plataforma. Vuelve a iniciar sesión.';
+      error.hidden = false;
+    });
     /* Si la sesión se cierra sin pasar por el botón (inactividad, otra
        pestaña, sesión vencida), se vuelve a la puerta en vez de dejar
        la plataforma a la vista sin nadie dentro. */

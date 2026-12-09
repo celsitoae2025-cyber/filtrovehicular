@@ -1,5 +1,13 @@
 /* Distribución del panel de Administración. Comparte la paleta de FV+. */
 body.fv-admin #adminApp {
+  --pl-fondo: #f5f6f7;
+  --pl-tinta: #0d1013;
+  --pl-papel: #fff;
+  --pl-campo: #f1f3f4;
+  --pl-secundario: #505a61;
+  --pl-linea: #d9dee0;
+  --pl-destacado: #e8ebed;
+  --pl-foco: #535e65;
   --ad-margen: 28px;
   --ad-panel: 18px;
   display: grid;
@@ -34,7 +42,7 @@ body.fv-admin #adminApp .ad-pestana {
   text-align: left;
 }
 body.fv-admin #adminApp .ad-pestana.es-activa { background: var(--pl-campo) !important; color: var(--pl-tinta) !important; }
-body.fv-admin #adminApp .ad-pestana.es-activa::before { content: ''; position: absolute; inset-inline-start: -12px; width: 3px; height: 18px; border-radius: 0 2px 2px 0; background: var(--pl-marca); }
+body.fv-admin #adminApp .ad-pestana.es-activa::before { display: none; }
 @media (hover: hover) {
   body.fv-admin #adminApp .ad-pestana:not(.es-activa):hover { background: #303030 !important; }
 }
@@ -44,6 +52,13 @@ body.fv-admin #adminApp .ad-cab { z-index: 20; min-height: 64px; padding: 8px va
 body.fv-admin #adminApp :is(.ad-cab-izq, .ad-cab-dcha, .admin-user) { display: flex; align-items: center; min-width: 0; gap: 8px; }
 body.fv-admin #adminApp .ad-cab .admin-user { gap: 8px; }
 body.fv-admin #adminApp #adminUserName { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.fv-admin #adminApp .ad-cuenta { position: relative; }
+body.fv-admin #adminApp .ad-cuenta summary { display: grid; width: 44px; height: 44px; place-items: center; list-style: none; cursor: pointer; }
+body.fv-admin #adminApp .ad-cuenta summary::-webkit-details-marker { display: none; }
+body.fv-admin #adminApp .ad-cuenta .avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--pl-campo); color: var(--pl-tinta); }
+body.fv-admin #adminApp .ad-cuenta-panel { position: absolute; inset: calc(100% + 8px) 0 auto auto; display: grid; gap: 8px; width: min(240px, calc(100vw - 32px)); padding: 12px; background: white; border: 1px solid var(--pl-linea); border-radius: var(--pl-radio); box-shadow: 0 8px 24px #0d101315; }
+body.fv-admin #adminApp .ad-cuenta-panel #adminUserName { display: block; max-width: none; padding: 4px 8px; white-space: normal; overflow-wrap: anywhere; }
+body.fv-admin #adminApp .ad-cuenta-panel button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px; border: 0; border-radius: var(--pl-radio-control); color: var(--pl-tinta); background: var(--pl-campo); cursor: pointer; }
 body.fv-admin #adminApp .ad-volver { flex: none; width: auto; gap: 8px; white-space: nowrap; }
 body.fv-admin #adminApp .ad-menu-boton { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--pl-linea); border-radius: var(--pl-radio-control); background: var(--pl-papel); color: var(--pl-tinta); cursor: pointer; }
 body.fv-admin #adminApp #adAbrirMenu { display: none; }
@@ -72,7 +87,7 @@ body.fv-admin #adminApp .ad-estado-config { width: 100%; margin-top: 14px; }
   #adminApp .ad-estado-switch .ad-estado-switch-thumb { position: absolute; top: 12px; left: 6px; width: 20px; height: 20px; border-radius: 50%; background: #fff !important; box-shadow: 0 1px 3px #0002; transform: none; transition: transform .18s ease; }
   #adminApp .ad-estado-switch[aria-checked=true] .ad-estado-switch-thumb { transform: translateX(24px); }
   #adminApp .ad-estado-switch:focus-visible { outline: 2px solid #7ac943; outline-offset: 2px; }
-  #adminApp .ad-estado-panel :is(small,.ad-estado-etiqueta,.ad-estado-panel-cab > span) { font-size: 12px !important; }
+  #adminApp .ad-estado-panel :is(small,.ad-estado-etiqueta,.ad-estado-panel-cab > span) { font-size: var(--fv-letra-auxiliar) !important; }
 }
 @media (prefers-reduced-motion: reduce) { #adminApp .ad-estado-switch::before, #adminApp .ad-estado-switch-thumb { transition: none !important; } }
 
@@ -85,33 +100,50 @@ body.fv-admin #adminApp .ad-menu-movil {
   margin: 0;
   padding: 12px;
   border: 0;
-  background: var(--pl-tinta);
-  color: var(--pl-papel);
+  background: var(--pl-papel);
+  color: var(--pl-tinta);
   overflow: auto;
   overscroll-behavior: contain;
 }
+body.fv-admin #adminApp .ad-menu-movil .ad-pestana { color: var(--pl-tinta) !important; border-color: transparent !important; }
+body.fv-admin #adminApp .ad-menu-movil .ad-pestana:is(.es-activa,:hover) { background: var(--pl-campo) !important; }
 body.fv-admin #adminApp .ad-menu-movil::backdrop { background: #0007; }
 body.fv-admin #adminApp .ad-menu-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0 16px 10px; }
 body.fv-admin #adminApp :is(.ad-menu-boton, .ad-pestana, .ad-ficha, .ad-estado-boton) { touch-action: manipulation; }
 body.fv-admin:has(#adMenuMovil[open]) { overflow: hidden; }
 
 /* Encabezado de cada vista, cifras y contenido. */
-body.fv-admin #adminApp .admin-body { padding: 24px var(--ad-margen) 40px; }
+body.fv-admin #adminApp .admin-body { padding: 24px var(--ad-margen) 40px; background: var(--pl-fondo); }
 body.fv-admin #adminApp .ad-pagina { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; min-width: 0; margin-bottom: 16px; }
 body.fv-admin #adminApp .ad-pagina h1 { margin: 0; color: var(--pl-tinta); }
+body.fv-admin #adminApp #adVistaTitulo:focus-visible { outline: none; text-decoration: underline; text-decoration-color: #858e95; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 body.fv-admin #adminApp #adFichas { gap: 6px; max-width: 100%; padding: 0; }
 body.fv-admin #adminApp #adFichas .ad-ficha { padding-inline: 12px; }
+body.fv-admin #adminApp .ad-selector-vista { display: none; }
+body.fv-admin #adminApp #adFichas .ad-ficha { background: transparent !important; border-color: transparent !important; color: var(--pl-secundario) !important; }
+body.fv-admin #adminApp #adFichas .ad-ficha.es-activa { background: var(--pl-destacado) !important; color: var(--pl-tinta) !important; }
 body.fv-admin #adminApp .ad-cifras { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0; margin-bottom: 16px; background: transparent; }
 body.fv-admin #adminApp .ad-cifra { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 14px; color: var(--pl-tinta); text-align: start; overflow-wrap: anywhere; }
 body.fv-admin #adminApp .ad-cifra-rot { letter-spacing: 0; text-transform: none; }
 body.fv-admin #adminApp .ad-cifra strong { margin: 0; line-height: 1.25; }
 body.fv-admin #adminApp button.ad-cifra { cursor: pointer; }
 body.fv-admin #adminApp button.ad-cifra:hover { border-color: var(--pl-borde-destacado) !important; }
+body.fv-admin #adminApp #adminView-dashboard .ad-cifras { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; margin: 0; border: 1px solid var(--pl-linea); border-radius: var(--pl-radio); background: white; }
+body.fv-admin #adminApp #adminView-dashboard .ad-cifra { margin: 0; padding: clamp(12px,1.7vw,24px); border: 0; background: transparent !important; }
+body.fv-admin #adminApp #adminView-dashboard .ad-cifra + .ad-cifra { border-inline-start: 1px solid var(--pl-linea); }
+body.fv-admin #adminApp #adminView-dashboard button.ad-cifra:hover { background: var(--pl-campo) !important; }
+body.fv-admin #adminApp .ad-indicadores { margin: 2px 0 16px; }
+body.fv-admin #adminApp .ad-indicadores > summary { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; color: var(--pl-secundario); cursor: pointer; list-style: none; }
+body.fv-admin #adminApp .ad-indicadores > summary::-webkit-details-marker { display: none; }
+body.fv-admin #adminApp .ad-indicadores > summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+body.fv-admin #adminApp .ad-indicadores[open] > summary::after { transform: rotate(225deg); }
 body.fv-admin #adminApp :is(.admin-panels, .settings-grid, .bc-grid, .cartel-grid, .ad-form-historial) { gap: 14px; align-items: start; }
 body.fv-admin #adminApp :is(.admin-panel, .block-card, .bc-card, .admin-card, .kpi) { min-width: 0; padding: var(--ad-panel); }
 body.fv-admin #adminApp :is(.admin-panel-head, .block-head) { flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
 body.fv-admin #adminApp :is(.ad-herramientas, .form-actions, .form-buttons, .cartel-acciones, .bc-form-footer) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 body.fv-admin #adminApp .block-form { gap: 12px; }
+body.fv-admin #adminApp .ad-dato-opcional > summary { width: fit-content; padding-block: 12px; color: var(--pl-secundario); cursor: pointer; }
+body.fv-admin #adminApp .ad-dato-opcional input { width: 100%; }
 body.fv-admin #adminApp .ad-form-historial { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
 body.fv-admin #adminApp .ad-pago-prueba { grid-column: 1 / -1; }
 body.fv-admin #adminApp .ad-pago-prueba > summary { justify-content: space-between; min-height: 44px; margin: 0; list-style: none; cursor: pointer; }
@@ -120,7 +152,7 @@ body.fv-admin #adminApp .ad-pago-prueba-contenido { display: grid; justify-items
 body.fv-admin #adminApp .ad-pago-prueba-contenido p { margin: 0; }
 
 /* Controles de búsqueda y tablas. */
-body.fv-admin #adminApp .admin-toolbar { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding: 10px; border: 1px solid var(--pl-linea); border-radius: var(--pl-radio); background: var(--pl-papel); }
+body.fv-admin #adminApp .admin-toolbar { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding: 0; border: 0; background: transparent; }
 body.fv-admin #adminApp .admin-search { flex: 1 1 260px; min-width: 0; max-width: none; }
 body.fv-admin #adminApp :is(.admin-toolbar, .ad-herramientas) > select { width: auto; min-width: 0; max-width: 100%; background-color: var(--pl-papel) !important; }
 body.fv-admin #adminApp .admin-stats-inline { flex-wrap: wrap; width: auto; gap: 4px 12px; padding: 6px 8px; color: var(--pl-secundario); }
@@ -136,10 +168,15 @@ body.fv-admin #adminApp .admin-table-wrap { overflow: auto; overscroll-behavior-
 body.fv-admin #adminApp .admin-table-wrap:focus-visible { outline: 2px solid var(--pl-foco); outline-offset: 2px; }
 body.fv-admin #adminApp .admin-table :is(th, td) { padding: 10px 12px; }
 body.fv-admin #adminApp .admin-table th { letter-spacing: 0; text-transform: none; }
+body.fv-admin #adminApp .mp-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+body.fv-admin #adminApp .mp-stat { min-width: 0; overflow-wrap: anywhere; }
+body.fv-admin #adminApp .mp-stat span { letter-spacing: normal; text-transform: none; }
 body.fv-admin #adminApp :is(.admin-empty, .empty-state) { padding: 14px; }
 body.fv-admin #adminApp .avc-plantillas { grid-template-columns: repeat(auto-fill, minmax(min(100%,300px), 1fr)); }
 
 @layer fv-componentes-internos {
+  #adminApp #adminView-dashboard .ad-cifra { border-radius: 0 !important; }
+  #adminApp .mp-stat > span { font-size: var(--pl-texto-auxiliar) !important; }
   #adminApp .ad-volver { padding-inline: 10px !important; }
   #adminApp .ad-marca .fv-wordmark { font-size: var(--pl-texto-titulo) !important; }
   #adminApp :is(.ad-marca-contexto, .ad-pago-prueba-contenido small, .block-tag, .admin-stats-inline span) { font-size: var(--pl-texto-auxiliar) !important; }
@@ -160,6 +197,14 @@ body.fv-admin #adminApp .avc-plantillas { grid-template-columns: repeat(auto-fil
   body.fv-admin #adminApp :is(.ad-volver span, #adminUserName) { display: none; }
   body.fv-admin #adminApp .ad-cab { gap: 6px; }
   body.fv-admin #adminApp .ad-pagina { align-items: flex-start; }
+  body.fv-admin #adminApp .ad-pagina:has(.ad-selector-vista:not([hidden])) h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body.fv-admin #adminApp #adFichas { display: none; }
+  body.fv-admin #adminApp .ad-selector-vista:not([hidden]) { display: block; width: 100%; max-width: 100%; min-height: 44px; }
+  body.fv-admin #adminApp #adminView-dashboard .ad-cifras { grid-template-columns: minmax(0,1fr); }
+  body.fv-admin #adminApp #adminView-dashboard .ad-cifra { grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: 2px 10px; }
+  body.fv-admin #adminApp #adminView-dashboard .ad-cifra + .ad-cifra { border-inline-start: 0; border-block-start: 1px solid var(--pl-linea); }
+  body.fv-admin #adminApp #adminView-dashboard .ad-cifra small { grid-column: 1 / -1; }
+  body.fv-admin #adminApp #adminView-dashboard .ad-cifra strong { text-align: end; }
   body.fv-admin #adminApp .ad-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   body.fv-admin #adminApp .ad-cifra { padding: 10px; }
   body.fv-admin #adminApp .admin-search { flex-basis: 100%; }

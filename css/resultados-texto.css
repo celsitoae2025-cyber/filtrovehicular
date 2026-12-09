@@ -3,7 +3,7 @@
   #nvApp .nv-resultado :is(#filter-result-body,.cr-data,.cr-txt-data,.cr-tabla-wrap,.mtc,.ff,.nm-tabla-wrap),
   #nvApp .nv-resultado :is(#filter-result-body,.cr-data,.cr-txt-data,.cr-tabla-wrap,.mtc,.ff,.nm-tabla-wrap) * {
     font-family: "Inter", Arial, sans-serif !important;
-    font-size: 16px !important;
+    font-size: var(--fv-letra-base) !important;
     line-height: 1.55 !important;
     letter-spacing: normal !important;
     text-transform: none !important;

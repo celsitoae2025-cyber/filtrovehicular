@@ -74,13 +74,13 @@ test('desde otra sección el regreso lleva al catálogo y actualiza la pantalla 
   assert.equal(elements.nvTitulo.textContent, 'Vehicular');
 });
 
-test('el encabezado muestra la categoría solo mientras se visualiza el catálogo', () => {
+test('el encabezado alterna entre categoría, consulta seleccionada y pantalla', () => {
   const { NV, elements } = navigation();
   NV.nombreCategoriaActiva = () => 'Familia';
   NV.actualizarInicio();
   assert.equal(elements.nvTitulo.textContent, 'Familia');
   NV.mostrarBuscador({ nombre: 'Árbol Genealógico', precio_venta: 5 });
-  assert.equal(elements.nvTitulo.textContent, 'Consultar');
+  assert.equal(elements.nvTitulo.textContent, 'Árbol Genealógico');
   NV.volverAlCatalogo();
   assert.equal(elements.nvTitulo.textContent, 'Familia');
   NV.ir('pagos');

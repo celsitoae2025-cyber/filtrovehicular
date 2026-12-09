@@ -115,18 +115,16 @@
     $('nvCategoriaCuenta').textContent = cantidadActiva + ' consulta' + (cantidadActiva === 1 ? '' : 's');
     var contexto = $('nvCategoriaContexto');
     if (contexto) contexto.textContent = $('nvCategoriaActual').textContent + ' · ' + $('nvCategoriaCuenta').textContent;
-    var lateral = $('nvCategoriasLado');
-    if (lateral) lateral.innerHTML = ['todas'].concat(claves, otras).map(function (clave) {
+    var filas = ['todas'].concat(claves, otras).map(function (clave) {
       var nombre = clave === 'todas' ? 'Todas las consultas' : nombreCat(clave);
       return '<button type="button" class="nv-categoria-lado" data-cat="' + esc(clave) + '" aria-pressed="' +
         (clave === categoriaActiva) + '">' +
         '<svg aria-hidden="true"><use href="#fv-' + iconoCategoria(clave) + '"/></svg>' +
         '<span>' + esc(nombre) + '</span></button>';
     }).join('');
-    if (lateral) {
-      var lado = lateral.closest('.nv-lado');
-      if (lado) lado.style.setProperty('--nv-lado-cantidad', String(lateral.children.length + lado.querySelectorAll('.nv-nav:not([hidden])').length));
-    }
+    document.querySelectorAll('#nvApp .nv-categorias-lado-lista').forEach(function (lista) {
+      lista.innerHTML = filas;
+    });
     $('nvCategoriaOpciones').innerHTML = ['todas'].concat(claves, otras).map(function (clave) {
       var todas = clave === 'todas';
       var cantidad = todas ? totalCatalogo() : cuenta[clave];
@@ -152,10 +150,12 @@
 
   function filaCatalogo(c) {
     var icono = iconoConsulta(c);
+    var tarifa = c.precio_venta != null || c.requires_subscription || c.categoria === 'premium' ? costo(c) : '';
     return '<button type="button" class="nv-op" data-id="' + esc(c.id) + '">' +
       '<span class="nv-op-ico" aria-hidden="true"><svg><use href="#fv-' + icono + '"/></svg></span>' +
       '<span class="nv-op-principal"><span class="nv-op-nombre">' + esc(c.nombre) + '</span>' +
-        '<span class="nv-op-dato">' + esc(datoNecesario(c)) + '</span></span>' +
+        '<span class="nv-op-detalle"><span class="nv-op-dato">' + esc(datoNecesario(c)) + '</span>' +
+        (tarifa ? '<span class="nv-op-tarifa">' + esc(tarifa) + '</span>' : '') + '</span></span>' +
     '</button>';
   }
 
@@ -279,10 +279,10 @@
   function arrancarConsultar() {
     var menuCategorias = $('nvCategoriaMenu');
     var selectorCategoria = menuCategorias.querySelector('summary');
-    var categoriasLado = $('nvCategoriasLado');
-    if (categoriasLado) categoriasLado.addEventListener('click', function (event) {
+    function seleccionarCategoriaLateral(event) {
       var button = event.target.closest('.nv-categoria-lado');
       if (!button) return;
+      var lista = event.currentTarget;
       var categoria = button.dataset.cat;
       var pantalla = document.querySelector('[data-pantalla="consultar"]');
       if (pantalla && pantalla.hidden) NV.ir('consultar');
@@ -290,10 +290,11 @@
       window.scrollTo(0, 0);
       menuCategorias.open = false;
       mostrarBusqueda(false);
-      var actual = Array.from(categoriasLado.querySelectorAll('.nv-categoria-lado')).find(function (item) {
-        return item.dataset.cat === categoria;
-      });
-      if (actual) actual.focus({ preventScroll: true });
+      var foco = lista.closest('dialog') ? $('nvTitulo') : lista.querySelector('[aria-pressed="true"]');
+      if (foco) foco.focus({ preventScroll: true });
+    }
+    document.querySelectorAll('#nvApp .nv-categorias-lado-lista').forEach(function (lista) {
+      lista.addEventListener('click', seleccionarCategoriaLateral);
     });
     var barra = document.querySelector('#nvApp .nv-barra');
     var navegacion = document.querySelector('#nvApp .nv-abajo');
@@ -323,11 +324,10 @@
       mostrarBusqueda(abrir);
       if (abrir) {
         menuCategorias.open = false;
-        window.scrollTo(0, 0);
-        campoBusqueda.focus({ preventScroll: true });
+        campoBusqueda.focus();
       }
     });
-    barra.addEventListener('keydown', function (e) {
+    $('nvExplorar').addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' || panelBusqueda.hidden ||
           (e.target !== botonBusqueda && !panelBusqueda.contains(e.target))) return;
       e.preventDefault();
@@ -653,7 +653,7 @@
   }
 
   async function entrarHistorial() {
-    $('nvHistRegistro').innerHTML = '<div class="nv-cargando"></div>';
+    $('nvHistRegistro').innerHTML = '<p class="nv-carga-fila" role="status">Cargando tu historial…</p>';
     await leerConsultas();
     pintarRegistro();
   }
@@ -738,7 +738,7 @@
   }
 
   async function entrarVehiculos() {
-    $('nvVehLista').innerHTML = '<div class="nv-cargando"></div>';
+    $('nvVehLista').innerHTML = '<p class="nv-carga-fila" role="status">Cargando tus vehículos…</p>';
     await leerConsultas();
     if (!NV.usuario) {
       vehiculosError = 'No se pudo leer tu sesión. Vuelve a entrar.';
@@ -851,6 +851,8 @@
     var original = boton.innerHTML;
     var botones = $('nvPaquetes').querySelectorAll('[data-plan]');
     botones.forEach(function (b) { b.disabled = true; });
+    $('nvCompraEspera').hidden = false;
+    boton.setAttribute('aria-busy', 'true');
     boton.innerHTML = '<span>Abriendo pago…</span><i><span class="nv-giro"></span></i>';
     try {
       var res = await sb().functions.invoke('crear-preferencia', { body: { plan_id: planId } });
@@ -864,6 +866,9 @@
       botones.forEach(function (b) { b.disabled = false; });
       boton.innerHTML = original;
       C.toast({ type: 'error', title: 'No se pudo abrir el pago', message: 'Inténtalo de nuevo.' });
+    } finally {
+      $('nvCompraEspera').hidden = true;
+      boton.removeAttribute('aria-busy');
     }
   }
 
@@ -904,7 +909,7 @@
   async function cargarPagos() {
     $('nvPagosN').textContent = 'Cargando pagos…';
     $('nvPagosTotal').textContent = '';
-    $('nvMovimientos').innerHTML = '<div class="nv-cargando"></div>';
+    $('nvMovimientos').innerHTML = '<p class="nv-carga-fila" role="status">Cargando tus pagos…</p>';
     var filas = [];
     var pagosMP = [];
     var movimientosMP = [];
@@ -1022,8 +1027,7 @@
     var u = NV.usuario || {};
     $('nvNombre').textContent = p.full_name || 'Sin nombre';
     $('nvCorreo').textContent = u.email || '';
-    $('nvPlan').textContent = NV.esAdmin() ? 'Administrador'
-      : (p.subscription_tier ? String(p.subscription_tier).replace(/_/g, ' ') : 'Créditos');
+    $('nvPlan').textContent = NV.nombrePlan();
   }
 
   function arrancarCuenta() {

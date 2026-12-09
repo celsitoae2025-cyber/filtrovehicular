@@ -1,0 +1,30 @@
+/* Tres tamaños de interfaz, relativos a la preferencia de lectura del navegador. */
+:root {
+  --fv-letra-auxiliar: .875rem;
+  --fv-letra-base: 1rem;
+  --fv-letra-titulo: 1.5rem;
+}
+
+/* Los componentes internos asignan estos mismos tamaños a sus roles específicos.
+   El resto de la interfaz, incluidos los diálogos dinámicos, hereda esta escala. */
+@layer fv-lectura {
+  @media screen {
+    body { font-size: var(--fv-letra-base) !important; }
+    :where(body *):not(:where(svg, svg *, .cert-container, .cert-container *, .nv-puntos i)) {
+      font-size: inherit !important;
+    }
+    :where(h1, h2, .modal-title, .cd-title, .rep-modal-titulo, .nv-fvc-titulo,
+           .nv-navegadores-titulo, .mnt-title, #nvPortadaPrecio):not(.cert-container *) {
+      font-size: var(--fv-letra-titulo) !important;
+    }
+    :where(button, input, select, textarea, h3, h4, .fv-wordmark):not(.cert-container *) {
+      font-size: var(--fv-letra-base) !important;
+    }
+    :where(small, figcaption, label, .field-hint, .nv-footer-links, .nv-footer-links button, .nv-puerta-legal,
+           .nv-nota-legal, .nv-portada-filtro-error, .wa-menu-title, .mnt-footer,
+           .fv-verificar .pie, .fv-citv .main-header h1, .fv-citv .main-footer):not(.cert-container *) {
+      font-size: var(--fv-letra-auxiliar) !important;
+    }
+    :where(input, textarea)::placeholder { font-size: inherit !important; }
+  }
+}

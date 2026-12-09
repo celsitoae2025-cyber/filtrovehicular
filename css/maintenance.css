@@ -20,9 +20,9 @@ html.mnt-locked, html.mnt-locked body { overflow: hidden; }
 .mnt-retry:disabled { opacity: .65; cursor: wait; }
 .mnt-footer { margin: 14px 0 0; color: #777e79; font-size: 12px; line-height: 1.5; }
 @layer fv-componentes-internos {
-  .mnt-overlay :is(.mnt-title,.fv-wordmark) { font-size: 22px !important; }
-  .mnt-overlay :is(.mnt-text,.mnt-retry) { font-size: 16px !important; }
-  .mnt-overlay :is(.mnt-status,.mnt-footer) { font-size: 12px !important; }
+  .mnt-overlay :is(.mnt-title,.fv-wordmark) { font-size: var(--fv-letra-titulo) !important; }
+  .mnt-overlay :is(.mnt-text,.mnt-retry) { font-size: var(--fv-letra-base) !important; }
+  .mnt-overlay :is(.mnt-status,.mnt-footer) { font-size: var(--fv-letra-auxiliar) !important; }
 }
 
 .mnt-banner {

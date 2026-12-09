@@ -111,7 +111,6 @@
     b.innerHTML = DESCARGA_SVG + (menu ? '<span>Instalar la app</span>' : '');
     if (menu) {
       b.className = 'nv-instalar';
-      b.setAttribute('role', 'menuitem');
       menu.insertBefore(b, menu.querySelector('[data-salir]'));
     } else {
       document.body.appendChild(b);
@@ -167,8 +166,9 @@
   function itemIOS() {
     var salir = document.querySelector('#nvYoMenu [data-salir], #userDropdown #logoutBtn');
     if (!salir) return;
+    var rol = salir.closest('[role="menu"]') ? ' role="menuitem"' : '';
     salir.insertAdjacentHTML('beforebegin',
-      '<button class="dropdown-item" type="button" role="menuitem" id="itemInstalar">' +
+      '<button class="dropdown-item" type="button"' + rol + ' id="itemInstalar">' +
         DESCARGA_SVG + '<span>Instalar la app</span></button>');
     var it = document.getElementById('itemInstalar');
     if (it) it.addEventListener('click', abrirAyudaIOS);

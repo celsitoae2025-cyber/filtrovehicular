@@ -20,8 +20,8 @@
 .ad-acceso-volver { display: block; margin-top: 20px; color: #656b67; font-size: 12px; text-align: center; text-underline-offset: 3px; }
 @media (max-width: 480px) { .ad-acceso { padding: 16px; } .ad-acceso-card { padding: 24px; } }
 @layer fv-componentes-internos {
-  #adminLogin :is(h1,.fv-wordmark) { font-size: 22px !important; }
+  #adminLogin :is(h1,.fv-wordmark) { font-size: var(--fv-letra-titulo) !important; }
   #adminLogin .fv-wordmark :is(.fv-wordmark-line,.fv-wordmark-plus) { font-size: inherit !important; font-weight: inherit; }
-  #adminLogin :is(.ad-acceso-contexto,button,input[type=email],input[type=password]) { font-size: 16px !important; }
-  #adminLogin :is(label,.ad-acceso-error,.ad-acceso-volver) { font-size: 12px !important; }
+  #adminLogin :is(.ad-acceso-contexto,button,input[type=email],input[type=password]) { font-size: var(--fv-letra-base) !important; }
+  #adminLogin :is(label,.ad-acceso-error,.ad-acceso-volver) { font-size: var(--fv-letra-auxiliar) !important; }
 }

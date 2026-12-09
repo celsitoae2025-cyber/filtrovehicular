@@ -42,7 +42,14 @@
     var caja = document.getElementById('adFichas');
     if (!caja) return;
     var vistas = PESTANAS[clave];
+    var selector = document.getElementById('adSelectorVista');
     caja.hidden = vistas.length < 2;
+    selector.hidden = caja.hidden;
+    selector.replaceChildren();
+    if (!selector.hidden) {
+      vistas.forEach(function (v) { selector.add(new Option(v[1], v[0])); });
+      selector.value = vistaActiva;
+    }
     caja.innerHTML = caja.hidden ? '' : vistas.map(function (v) {
       var activa = v[0] === vistaActiva;
       return '<button type="button" class="ad-ficha' + (activa ? ' es-activa' : '') +
@@ -77,6 +84,7 @@
     pintarFichas(vista.seccion, viewKey);
     document.querySelectorAll('.admin-view').forEach(function (v) { v.hidden = v !== target; });
     document.getElementById('adEstado').open = false;
+    document.getElementById('adCuenta').open = false;
     document.getElementById('adFiltrosUsuarios').open = false;
     if (vistaActual !== viewKey) window.scrollTo(0, 0);
     vistaActual = viewKey;
@@ -104,7 +112,15 @@
     var abrirMenu = document.getElementById('adAbrirMenu');
     var menu = document.getElementById('adMenuMovil');
     var estado = document.getElementById('adEstado');
-    var desplegables = [estado, document.getElementById('adFiltrosUsuarios')];
+    var desplegables = [estado, document.getElementById('adCuenta'), document.getElementById('adFiltrosUsuarios')];
+    var selector = document.getElementById('adSelectorVista');
+    function enfocarVista() {
+      var destino = selector.getClientRects().length ? selector : titulo;
+      destino.focus({ preventScroll: true });
+    }
+    selector.addEventListener('change', function () {
+      switchView(this.value);
+    });
 
     abrirMenu.addEventListener('click', function () {
       estado.open = false;
@@ -116,13 +132,17 @@
       actual.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     });
     document.getElementById('adCerrarMenu').addEventListener('click', function () { menu.close(); });
-    menu.addEventListener('click', function (e) { if (e.target === menu) menu.close(); });
+    menu.addEventListener('click', function (e) {
+      if (e.target !== menu) return;
+      var borde = menu.getBoundingClientRect();
+      if (e.clientX < borde.left || e.clientX >= borde.right || e.clientY < borde.top || e.clientY >= borde.bottom) menu.close();
+    });
     menu.addEventListener('close', function () {
       lateral.appendChild(navegacion);
       abrirMenu.setAttribute('aria-expanded', 'false');
     });
     window.matchMedia('(min-width: 901px)').addEventListener('change', function (e) {
-      if (e.matches && menu.open) { menu.close(); titulo.focus({ preventScroll: true }); }
+      if (e.matches && menu.open) { menu.close(); enfocarVista(); }
     });
     desplegables.forEach(function (detalle) {
       detalle.addEventListener('keydown', function (e) {
@@ -140,7 +160,7 @@
       var cambio = b.dataset.adminTab ? switchTab(b.dataset.adminTab) : switchView(b.dataset.adminView);
       if (!cambio) return;
       if (menu.open) menu.close();
-      titulo.focus({ preventScroll: true });
+      enfocarVista();
     });
   }
 
