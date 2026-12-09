@@ -2,6 +2,7 @@
 #nvPuerta:not(.es-encima) {
   --puerta-oscuro: #0d1013;
   --puerta-claro: #fff;
+  --puerta-fondo-acceso: var(--puerta-oscuro);
   --puerta-linea: #e4e4e4;
   --puerta-texto-secundario: #555;
   --puerta-amarillo: #ffb51b;
@@ -18,7 +19,7 @@
   line-height: 1.5;
 }
 
-/* La portada de dos columnas tiene su propia jerarquía tipográfica. */
+/* En escritorio el acceso ocupa una columna blanca junto a la portada oscura. */
 @media screen and (width > 800px) and (height > 520px), screen and (width > 960px) {
   body.nv-body:has(> #nvPuerta:not([hidden], .es-encima)) {
     --fv-tipo-auxiliar: 12px;
@@ -26,6 +27,7 @@
     --fv-tipo-titulo: 22px;
   }
   #nvPuerta:not(.es-encima) {
+    --puerta-fondo-acceso: var(--puerta-claro);
     --puerta-base: 1rem;
     --puerta-titulo: clamp(1.375rem, 1.12rem + .7vw, 1.8rem);
     --puerta-portada: clamp(2.15rem, 1.55rem + 2.1vw, 3.75rem);
@@ -253,7 +255,7 @@ body.nv-body #nvPuerta:is(.es-acceso-limpio, .es-cuenta-ayuda):not([hidden]):not
   grid-area: cuenta;
   padding: 32px clamp(22px, 3vw, 74px) !important;
   overflow: visible !important;
-  background: var(--puerta-oscuro) !important;
+  background: var(--puerta-fondo-acceso) !important;
 }
 #nvPuerta:not(.es-encima) .nv-puerta-cuenta {
   display: block !important;
