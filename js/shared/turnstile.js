@@ -26,8 +26,9 @@
   var host = String(window.location && window.location.hostname || '').replace(/^\[|\]$/g, '').toLowerCase();
   var LOCAL_TEST_MODE = host === 'localhost' || host === '127.0.0.1' || host === '::1';
   var SITEKEY = LOCAL_TEST_MODE
-    ? '1x00000000000000000000AA'
+    ? '1x00000000000000000000BB'
     : '0x4AAAAAAERUke2Lfxh4Dhjb';
+  var VISIBLE_TEST_SITEKEY = '1x00000000000000000000AA';
 
   var SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js' +
                    '?render=explicit&onload=__consultiaTurnstileReady';
@@ -45,6 +46,7 @@
   // La llama el propio script de Cloudflare cuando la API está lista.
   window.__consultiaTurnstileReady = function () {
     apiLista = true;
+    document.dispatchEvent(new CustomEvent('consultia:turnstile-ready'));
     var pendientes = enEspera.splice(0);
     pendientes.forEach(function (fn) {
       try { fn(); } catch (e) { console.error('[Turnstile]', e); }
@@ -156,12 +158,13 @@
         if (w.id !== null) return;
         if (!window.turnstile) return;
         try {
+          var appearance = el.dataset.appearance || 'interaction-only';
           w.id = window.turnstile.render('#' + containerId, {
-            sitekey: SITEKEY,
+            sitekey: LOCAL_TEST_MODE && appearance === 'always' ? VISIBLE_TEST_SITEKEY : SITEKEY,
             theme: 'light',
-            // El acceso reserva 300 px incluso antes de mostrar el formulario.
-            // No elegir compact por un ancho de 0 al montar un panel oculto.
-            size: containerId === 'nvTsAcceso' ? 'flexible' : (el.clientWidth < 300 ? 'compact' : 'normal'),
+            appearance: appearance,
+            // El formato flexible también exige al menos 300 px.
+            size: el.clientWidth < 300 ? 'compact' : (containerId === 'nvTsAcceso' ? 'flexible' : 'normal'),
             language: 'es',
             action: containerId,
             callback: function (token) { entregarToken(containerId, token); },

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#0D1013">
 <meta name="application-name" content="Plataforma Filtro Vehicular+">
 <meta name="description" content="Plataforma Filtro Vehicular+ — consultas vehiculares, Sunarp, Reniec, Sunat e infracciones en Perú. Resultados oficiales al instante.">
 <meta name="robots" content="index, follow">
@@ -71,6 +71,7 @@
 <link rel="stylesheet" href="css/interfaz-tipografia.css?v=22">
 <link rel="stylesheet" href="css/plataforma.css?v=41">
 <link rel="stylesheet" href="css/resultados-texto.css?v=3">
+<link rel="stylesheet" href="css/redisenio-acceso.css?v=25">
 </head>
 <body class="nv-body">
 
@@ -123,62 +124,63 @@
 
 <!-- ── Acceso ──────────────────────────────────────────────── -->
 <!-- Cinco pasos en la misma puerta, uno visible a la vez: entrar, crear
-     cuenta, verificar el correo con el código, pedir el código para
-     cambiar la contraseña y ponerla. Los mueve js/nueva/acceso.js. -->
+     cuenta, confirmar el correo, pedir el código para cambiar la
+     contraseña y ponerla. Los mueve js/nueva/acceso.js. -->
 <div class="nv-puerta" id="nvPuerta" hidden>
-  <aside class="nv-puerta-presentacion nv-portada" aria-labelledby="nvPortadaTitulo">
-    <header class="nv-portada-marca">
-      <span class="fv-wordmark fv-wordmark--inverse" role="img" aria-label="Plataforma Filtro Vehicular+">
-        <span class="fv-wordmark-line" aria-hidden="true">Plataforma Filtro</span>
-        <span class="fv-wordmark-line" aria-hidden="true">Vehicular<span class="fv-wordmark-plus">+</span></span>
-      </span>
-    </header>
-
+  <main class="nv-site-main">
+  <div class="nv-site-entry">
+  <header class="nv-site-header">
+    <span class="fv-wordmark fv-wordmark--inverse" role="img" aria-label="Plataforma Filtro Vehicular+">
+      <span class="fv-wordmark-line" aria-hidden="true">Plataforma Filtro</span>
+      <span class="fv-wordmark-line" aria-hidden="true">Vehicular<span class="fv-wordmark-plus">+</span></span>
+    </span>
+    <a class="nv-guia-enlace" href="#nvInfoHowTitle">Guía de consultas <span aria-hidden="true">↘</span></a>
+    <button class="nv-abrir-acceso-movil" id="nvAbrirAccesoMovil" type="button" aria-controls="nvCuentaAcceso" aria-expanded="false">Iniciar sesión</button>
+  </header>
+  <section class="nv-puerta-presentacion nv-portada" aria-labelledby="nvPortadaTitulo">
     <div class="nv-portada-contenido">
       <div class="nv-portada-hero">
-        <h2 id="nvPortadaTitulo">Conoce el vehículo<br>antes de comprar.</h2>
+        <h1 id="nvPortadaTitulo">Conoce el vehículo<br><em>antes de comprar.</em></h1>
         <p class="nv-portada-descripcion">Consulta datos registrales, infracciones y documentos vehiculares en un solo reporte.</p>
-        <form class="nv-portada-filtro" id="nvPortadaFiltro" novalidate>
-          <div class="nv-portada-filtro-cabecera">
-            <h3>Solicita tu reporte vehicular</h3>
-          </div>
-          <label for="nvPortadaPlaca">Placa del vehículo</label>
-          <div class="nv-portada-filtro-fila">
-            <input id="nvPortadaPlaca" name="placa" type="text" placeholder="ABC123" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="nvPortadaPlacaAyuda nvPortadaPlacaError" required>
-            <button class="nv-portada-filtrar" id="fvcOpen" type="submit" aria-haspopup="dialog" aria-controls="nvFvcDialogo"><span>Solicitar reporte</span><svg aria-hidden="true"><use href="#i-ir"/></svg></button>
-          </div>
-          <small id="nvPortadaPlacaAyuda">Solicitud por WhatsApp.</small>
-          <p class="nv-portada-filtro-error" id="nvPortadaPlacaError" role="alert" hidden></p>
-        </form>
       </div>
-      <ul class="nv-portada-servicios" aria-label="Información que puedes consultar">
-        <li>
-          <span class="nv-portada-simbolo"><svg class="nv-portada-icono" aria-hidden="true"><use href="#i-vehiculo"/></svg></span>
-          <h3>Datos del vehículo</h3>
-        </li>
-        <li>
-          <span class="nv-portada-simbolo"><svg class="nv-portada-icono" aria-hidden="true"><use href="#i-historial"/></svg></span>
-          <h3>Historial e infracciones</h3>
-        </li>
-        <li>
-          <span class="nv-portada-simbolo"><svg class="nv-portada-icono" aria-hidden="true"><use href="#i-reporte"/></svg></span>
-          <h3>SOAT y revisión técnica</h3>
-        </li>
-      </ul>
-      <section class="nv-portada-planes" aria-label="Paquetes de créditos">
-        <p class="nv-portada-precio"><span>Paquetes de créditos desde</span><strong id="nvPortadaPrecio">S/ 15</strong></p>
-        <button class="nv-portada-plan-boton" type="button" data-planes-abrir aria-haspopup="dialog" aria-controls="nvPlanesDialogo"><span>Ver planes</span><svg aria-hidden="true"><use href="#i-ir"/></svg></button>
-      </section>
     </div>
-
-    <footer class="nv-portada-acciones">
-      <button class="nv-navegadores-trigger nv-navegadores-trigger-desktop" type="button" data-navegadores-abrir aria-haspopup="dialog" aria-controls="nvNavegadoresDialog"><svg class="nv-portada-icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c4 4.5 4 12.5 0 17-4-4.5-4-12.5 0-17Z"/></svg><span>Navegadores compatibles</span></button>
-    </footer>
-  </aside>
+    <div class="nv-hero-gallery">
+      <div class="nv-hero-photos" role="group" aria-label="Inspección vehicular con equipos de diagnóstico">
+        <picture>
+          <source media="(max-width: 800px) and (orientation: portrait)" srcset="assets/landing/escaner-3d-movil.jpg" width="720" height="900">
+          <img class="es-activa" src="assets/landing/escaner-3d.jpg" alt="Un arco de escaneo óptico proyecta líneas de luz sobre el capó para revisar la carrocería." width="1280" height="800" fetchpriority="high">
+        </picture>
+        <picture>
+          <source media="(max-width: 800px) and (orientation: portrait)" srcset="assets/landing/alineacion-digital-movil.jpg" width="720" height="900">
+          <img src="assets/landing/alineacion-digital.jpg" alt="Un blanco óptico sujeto a la rueda permite medir la alineación y verla en el monitor del taller." width="1280" height="800" decoding="async" fetchpriority="low" aria-hidden="true">
+        </picture>
+        <picture>
+          <source media="(max-width: 800px) and (orientation: portrait)" srcset="assets/landing/termografia-frenos-movil.jpg" width="720" height="900">
+          <img src="assets/landing/termografia-frenos.jpg" alt="Una cámara térmica muestra cómo se distribuye el calor sobre el disco de freno que examina el técnico." width="1280" height="800" decoding="async" fetchpriority="low" aria-hidden="true">
+        </picture>
+        <picture>
+          <source media="(max-width: 800px) and (orientation: portrait)" srcset="assets/landing/diagnostico-obd-movil.jpg" width="720" height="900">
+          <img src="assets/landing/diagnostico-obd.jpg" alt="Un escáner conectado al vehículo muestra las revoluciones del motor y las lecturas de sus sensores." width="1280" height="800" decoding="async" fetchpriority="low" aria-hidden="true">
+        </picture>
+        <picture>
+          <source media="(max-width: 800px) and (orientation: portrait)" srcset="assets/landing/banco-frenado-movil.jpg" width="720" height="900">
+          <img src="assets/landing/banco-frenado.jpg" alt="La rueda descansa sobre los rodillos del banco de frenos y el monitor compara la fuerza de frenado." width="1280" height="800" decoding="async" fetchpriority="low" aria-hidden="true">
+        </picture>
+      </div>
+      <form class="nv-portada-filtro" id="nvPortadaFiltro" aria-labelledby="nvReporteTitulo" novalidate>
+        <h2 id="nvReporteTitulo">Solicita tu Reporte Vehicular</h2>
+        <div class="nv-portada-filtro-fila">
+          <input id="nvPortadaPlaca" name="placa" type="text" aria-label="Placa del vehículo" placeholder="Tu placa" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="nvPortadaPlacaError" required>
+          <button class="nv-portada-filtrar" id="fvcOpen" type="submit" aria-haspopup="dialog" aria-controls="nvFvcDialogo"><span>Solicitar reporte</span><svg aria-hidden="true"><use href="#i-ir"/></svg></button>
+        </div>
+        <p class="nv-portada-filtro-error" id="nvPortadaPlacaError" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
 
   <div class="nv-puerta-panel">
     <button class="nv-puerta-volver" type="button" id="nvPuertaVolver" hidden><svg><use href="#i-volver"/></svg><span>Volver a mi cuenta</span></button>
-    <div class="nv-puerta-cuenta">
+    <div class="nv-puerta-cuenta" id="nvCuentaAcceso">
     <div class="nv-puerta-formularios">
     <div class="nv-auth-shell" id="nvAuthShell">
       <div class="nv-auth-identidad-mobile" id="nvMobileMarca">
@@ -200,17 +202,10 @@
 
     <div class="nv-auth-contenido">
   <form class="nv-puerta-caja" id="nvAcceso" data-paso="acceso" novalidate>
-    <section class="nv-acceso-verificacion" id="nvAccesoVerificacion" aria-labelledby="nvVerificacionTitulo">
-      <h1 id="nvVerificacionTitulo">Verificación de seguridad</h1>
-      <p class="nv-puerta-nota">Confirma que eres una persona para proteger tu cuenta.</p>
-      <div class="nv-captcha auth-turnstile" id="nvTsAcceso"></div>
-      <p class="nv-acceso-estado" id="nvAccesoVerificacionEstado" role="status" aria-live="polite">Completa la verificación para continuar.</p>
-      <button class="nv-acceso-reintentar" type="button" id="nvAccesoReintentar" hidden>Reintentar verificación</button>
-    </section>
-
-    <div id="nvAccesoCredenciales" hidden>
+    <div id="nvAccesoCredenciales">
       <div class="nv-auth-intro">
-        <h1><span class="nv-auth-titulo-desktop">Accede a tu cuenta</span><span class="nv-auth-titulo-mobile">Iniciar sesión</span></h1>
+        <h2>Accede a tu cuenta</h2>
+        <p class="nv-login-resumen">Consulta tu historial y administra tus créditos.</p>
       </div>
       <label class="nv-etiqueta">Correo electrónico
         <span class="nv-auth-campo">
@@ -219,7 +214,7 @@
         </span>
       </label>
       <div class="nv-acceso-clave-grupo">
-      <div class="nv-puerta-clave-encabezado"><label for="nvAccesoClave">Contraseña</label><a href="#" data-paso-ir="olvido">¿Olvidaste tu contraseña?</a></div>
+      <div class="nv-puerta-clave-encabezado"><label for="nvAccesoClave">Contraseña</label><a class="nv-recuperar" href="#" data-paso-ir="olvido">¿La olvidaste?</a></div>
       <div class="nv-puerta-clave-campo nv-auth-campo">
         <svg class="nv-auth-campo-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 14a5.5 5.5 0 1 1 5.27-7h6.98A1.25 1.25 0 0 1 22 8.25V11h-2v2h-3v-2h-3.23A5.5 5.5 0 0 1 8.5 14Zm0-3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
         <input class="nv-campo" id="nvAccesoClave" type="password" name="password" autocomplete="current-password" placeholder="Tu contraseña" required>
@@ -229,13 +224,16 @@
       <label class="nv-marcar"><input type="checkbox" name="remember" checked> Mantener sesión abierta</label>
       <p class="nv-error" id="nvAccesoError" role="alert" hidden></p>
       <button class="nv-cta nv-cta-bloque" type="submit" id="nvAccesoBtn"><span>Iniciar sesión</span></button>
+      <div class="nv-acceso-captcha">
+        <div class="nv-captcha auth-turnstile" id="nvTsAcceso" data-appearance="always"></div>
+      </div>
       <div class="nv-auth-navegacion-mobile"><a href="#" id="nvMobileCrearCuenta" data-paso-ir="registro">Crear cuenta</a></div>
     </div>
   </form>
 
   <form class="nv-puerta-caja" id="nvRegistro" data-paso="registro" novalidate hidden>
     <div class="nv-auth-intro">
-      <h1>Crea tu cuenta</h1>
+      <h2>Crea tu cuenta</h2>
     </div>
     <!-- Nombre y teléfono comparten fila: son cortos y de la misma
          familia (quién eres y cómo se te llama). El correo y la
@@ -260,13 +258,16 @@
       <small class="nv-ayuda" id="nvRegistroClaveAyuda">8 o más caracteres, con mayúscula, minúscula, número y un símbolo.</small>
     </div>
     <label class="nv-marcar"><input type="checkbox" name="terms"> <span>He leído y acepto las <a href="#terms" data-modal="terms">condiciones de uso</a></span></label>
+    <div class="nv-acceso-captcha">
+      <div class="nv-captcha auth-turnstile" id="nvTsRegistro"></div>
+    </div>
     <p class="nv-error" id="nvRegistroError" role="alert" hidden></p>
     <button class="nv-cta nv-cta-bloque" type="submit" id="nvRegistroBtn"><span>Crear cuenta</span></button>
     <div class="nv-auth-navegacion-mobile"><a href="#" id="nvMobileEntrar" data-paso-ir="acceso">Ya tengo cuenta</a></div>
   </form>
 
   <form class="nv-puerta-caja" id="nvVerificar" data-paso="verificar" novalidate hidden>
-    <div class="nv-auth-intro"><h1>Revisa tu correo</h1></div>
+    <div class="nv-auth-intro"><h2>Revisa tu correo</h2></div>
     <p class="nv-puerta-nota">Te enviamos un correo a <strong id="nvVerificarCorreo">tu correo</strong>. Ábrelo y pulsa el botón <strong>Activa tu cuenta</strong>: con eso entras directo, sin escribir nada.</p>
     <!-- El correo sale de un remitente propio (noreply@filtrovehicularperu.com):
          Gmail y Outlook lo mandan a Spam o Promociones con bastante frecuencia,
@@ -281,7 +282,7 @@
   </form>
 
   <form class="nv-puerta-caja" id="nvOlvido" data-paso="olvido" novalidate hidden>
-    <div class="nv-auth-intro"><h1>Cambia tu contraseña</h1></div>
+    <div class="nv-auth-intro"><h2>Cambia tu contraseña</h2></div>
     <p class="nv-puerta-nota">Te enviaremos un código de 6 dígitos a tu correo.</p>
     <label class="nv-etiqueta">Correo
       <input class="nv-campo" type="email" name="email" autocomplete="email" inputmode="email" required>
@@ -296,7 +297,7 @@
   </form>
 
   <form class="nv-puerta-caja" id="nvRestablecer" data-paso="restablecer" novalidate hidden>
-    <div class="nv-auth-intro"><h1>Nueva contraseña</h1></div>
+    <div class="nv-auth-intro"><h2>Nueva contraseña</h2></div>
     <p class="nv-puerta-nota">Escribe el código para <strong id="nvRestablecerCorreo">tu correo</strong>. Si está registrado, lo recibirás en unos minutos.</p>
     <label class="nv-etiqueta">Código
       <input class="nv-campo nv-codigo" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
@@ -325,13 +326,60 @@
     </div>
     </div>
     </div>
-
-  <footer class="nv-puerta-legal" aria-label="Información legal">
-    <a href="#" data-modal="terms">Términos y condiciones</a>
-    <a href="#" data-modal="cookies">Política de cookies</a>
-    <button class="nv-navegadores-trigger nv-navegadores-trigger-mobile" type="button" data-navegadores-abrir aria-haspopup="dialog" aria-controls="nvNavegadoresDialog">Navegadores compatibles</button>
-  </footer>
   </div>
+  </div>
+  <section class="nv-site-info" aria-label="Conoce la plataforma">
+    <div class="nv-site-info-inner">
+      <section class="nv-info-section nv-info-how" aria-labelledby="nvInfoHowTitle">
+        <h2 id="nvInfoHowTitle" tabindex="-1">Cómo funcionan tus consultas</h2>
+        <div class="nv-guia-contenido">
+        <img class="nv-guia-foto" src="assets/landing/informe-digital.jpg" alt="Una tableta muestra el esquema del vehículo, dos comprobaciones en verde y una observación en ámbar." width="960" height="600" loading="lazy" decoding="async">
+        <ol class="nv-info-rows">
+          <li class="nv-info-row">
+            <h3>Elige qué consultar</h3>
+            <p>Selecciona una consulta del catálogo según el dato o documento que necesites.</p>
+          </li>
+          <li class="nv-info-row">
+            <h3>Revisa el costo en créditos</h3>
+            <p>La plataforma te muestra el costo antes de que confirmes la consulta.</p>
+          </li>
+          <li class="nv-info-row">
+            <h3>Consulta el resultado</h3>
+            <p>Revisa la información y descarga los documentos cuando la fuente los entregue.</p>
+          </li>
+        </ol>
+        </div>
+      </section>
+      <section class="nv-info-section nv-info-sources" aria-labelledby="nvInfoSourcesTitle">
+        <h2 id="nvInfoSourcesTitle">Fuentes y categorías</h2>
+        <img class="nv-guia-foto" src="assets/landing/expediente-digital.jpg" alt="Un escáner digitaliza la tarjeta del vehículo y el monitor muestra la ficha con sus datos de identificación." width="960" height="600" loading="lazy" decoding="async">
+        <div class="nv-info-source-groups">
+          <details class="nv-info-source-group" open><summary><svg aria-hidden="true"><use href="#i-vehiculo"/></svg>Vehículos y transporte</summary><ul><li>MTC</li><li>Datos del vehículo</li><li>Historial e infracciones</li><li>SOAT y revisión técnica</li></ul></details>
+          <details class="nv-info-source-group"><summary><svg aria-hidden="true"><use href="#i-cuenta"/></svg>Identidad y documentos</summary><ul><li>RENIEC</li><li>Migraciones</li><li>Actas certificadas</li></ul></details>
+          <details class="nv-info-source-group"><summary><svg aria-hidden="true"><use href="#i-legal"/></svg>Empresas y patrimonio</summary><ul><li>SUNAT</li><li>SUNARP</li></ul></details>
+          <details class="nv-info-source-group"><summary><svg aria-hidden="true"><use href="#i-admin"/></svg>Antecedentes y contacto</summary><ul><li>PNP</li><li>Antecedentes</li><li>Telefonía</li></ul></details>
+        </div>
+      </section>
+      <section class="nv-info-section nv-info-plans" aria-labelledby="nvInfoPlansTitle">
+        <div><h2 id="nvInfoPlansTitle">Planes y precios</h2><p>Compara los paquetes de créditos disponibles.</p></div>
+        <p class="nv-portada-precio"><span>Paquetes de créditos desde</span><strong id="nvPortadaPrecio">S/ 15</strong></p>
+        <button class="nv-portada-plan-boton" type="button" data-planes-abrir aria-haspopup="dialog" aria-controls="nvPlanesDialogo"><span>Ver planes</span><svg aria-hidden="true"><use href="#i-ir"/></svg></button>
+      </section>
+      <aside class="nv-info-legal" aria-labelledby="nvInfoLegalTitle">
+        <h2 id="nvInfoLegalTitle">Uso responsable</h2>
+        <p>Los resultados dependen de la información disponible en las fuentes consultadas.</p>
+      </aside>
+    </div>
+  </section>
+  </main>
+  <footer class="nv-site-footer">
+    <div class="nv-footer-brand">Plataforma Filtro Vehicular<span class="fv-wordmark-plus">+</span></div>
+    <nav class="nv-footer-links" aria-label="Información legal y compatibilidad">
+      <a href="#termsModal" data-modal="terms" aria-label="Términos y condiciones" aria-haspopup="dialog" aria-controls="termsModal">Términos<span class="nv-pie-detalle">&nbsp;y condiciones</span></a>
+      <a href="#cookiesModal" data-modal="cookies" aria-label="Política de cookies" aria-haspopup="dialog" aria-controls="cookiesModal"><span class="nv-pie-detalle">Política de&nbsp;</span><span class="nv-pie-cookies">cookies</span></a>
+      <button class="nv-navegadores-trigger" type="button" data-navegadores-abrir aria-label="Navegadores compatibles" aria-haspopup="dialog" aria-controls="nvNavegadoresDialog">Navegadores<span class="nv-pie-detalle">&nbsp;compatibles</span></button>
+    </nav>
+  </footer>
 </div>
 
 <dialog class="nv-planes-dialogo" id="nvPlanesDialogo" aria-labelledby="nvPlanesTitulo" aria-describedby="nvPlanesDescripcion">
@@ -901,12 +949,13 @@
 <script src="js/shared/auth-form-utils.js?v=1"></script>
 <script src="js/shared/mp-reconciliation.js?v=1"></script>
 <script src="js/shared/auth.js?v=28"></script>
-<script src="js/shared/turnstile.js?v=7"></script>
+<script src="js/shared/turnstile.js?v=11"></script>
 <script src="js/shared/interior-icons.js?v=3"></script>
-<script src="js/nueva/nucleo.js?v=29"></script>
-<script src="js/nueva/acceso.js?v=28"></script>
+<script src="js/nueva/nucleo.js?v=32"></script>
+<script src="js/nueva/acceso.js?v=34"></script>
+<script src="js/nueva/galeria-portada.js?v=4"></script>
 <script src="js/shared/credit-packages.js?v=1"></script>
-<script src="js/nueva/planes-portada.js?v=1"></script>
+<script src="js/nueva/planes-portada.js?v=2"></script>
 <script src="js/overlays.js?v=3"></script>
 <script>
   // El retorno de verificación/restablecimiento conserva su arranque habitual

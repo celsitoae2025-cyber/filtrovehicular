@@ -1,0 +1,593 @@
+/* Portada y acceso comparten la primera vista; la información sigue debajo. */
+#nvPuerta:not(.es-encima) {
+  --puerta-oscuro: #0d1013;
+  --puerta-claro: #fff;
+  --puerta-linea: #e4e4e4;
+  --puerta-texto-secundario: #555;
+  --puerta-amarillo: #ffb51b;
+  --puerta-base: 1rem;
+  --puerta-titulo: clamp(1.375rem, 1.12rem + .7vw, 1.8rem);
+  --puerta-portada: clamp(2.15rem, 1.55rem + 2.1vw, 3.75rem);
+  --puerta-margen: clamp(20px, 3.5vw, 76px);
+  --puerta-ancho: min(1200px, calc(100% - var(--puerta-margen) * 2));
+  --puerta-seccion: clamp(40px, 6vw, 84px);
+  --puerta-header: 68px;
+  --puerta-ancho-acceso: clamp(385px, 39%, 820px);
+  color: var(--puerta-oscuro);
+  font-family: var(--fv-tipografia, "Inter", Arial, sans-serif);
+  line-height: 1.5;
+}
+
+body.nv-body #nvPuerta:is(.es-acceso-limpio, .es-cuenta-ayuda):not([hidden]):not(.es-encima) {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  width: 100%;
+  height: auto !important;
+  min-height: 100svh !important;
+  margin: 0;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: var(--puerta-claro) !important;
+}
+
+/* La especificidad neutraliza los tamaños del acceso anterior, incluidos los de móvil. */
+body.nv-body #nvPuerta#nvPuerta:not(.es-encima) :is(
+  .nv-site-header, .nv-site-footer, .nv-portada, .nv-puerta-panel, .nv-site-info
+) :is(h2, h3, p, span, strong, small, li, label, button, input, a),
+body.nv-body #nvPuerta#nvPuerta:not(.es-encima) :is(.nv-portada, .nv-puerta-panel) input::placeholder {
+  font-size: var(--puerta-base) !important;
+}
+
+body.nv-body #nvPuerta#nvPuerta:not(.es-encima) :is(
+  .nv-portada-filtro h2, .nv-auth-intro h2, .nv-site-info h2, #nvPortadaPrecio
+) {
+  font-size: var(--puerta-titulo) !important;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+#nvPuerta:not(.es-encima) .nv-site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--puerta-header);
+  padding: 15px var(--puerta-margen);
+  border: 0;
+  grid-area: cabecera;
+  background: var(--puerta-oscuro);
+}
+#nvPuerta:not(.es-encima) .nv-site-header .fv-wordmark { --fv-wordmark-size: var(--puerta-base); color: #fff; }
+#nvPuerta:not(.es-encima) .nv-abrir-acceso-movil { display: none; }
+#nvPuerta:not(.es-encima) .nv-site-main { display: block; flex: 1 0 auto; width: 100%; }
+#nvPuerta:not(.es-encima) .nv-site-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--puerta-ancho-acceso);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "cabecera cuenta" "portada cuenta";
+  min-height: 100svh;
+}
+#nvPuerta .nv-guia-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: none;
+}
+#nvPuerta .nv-guia-enlace:hover { text-decoration: underline; }
+#nvPuerta .nv-guia-enlace span { color: var(--puerta-amarillo); }
+
+#nvPuerta:not(.es-encima) .nv-portada {
+  grid-area: portada;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  position: relative;
+  inset: auto !important;
+  transform: none !important;
+  width: 100%;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0;
+  background: var(--puerta-oscuro) !important;
+  color: #fff;
+}
+#nvPuerta:not(.es-encima) .nv-portada::before,
+#nvPuerta:not(.es-encima) .nv-portada::after { content: none !important; }
+#nvPuerta:not(.es-encima) .nv-portada > * { max-width: none; }
+#nvPuerta:not(.es-encima) .nv-portada-contenido {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(20px, 4vh, 52px) var(--puerta-margen) clamp(12px, 2vh, 24px);
+}
+#nvPuerta:not(.es-encima) #nvPortadaTitulo {
+  margin: 0;
+  color: #fff;
+  font-size: var(--puerta-portada) !important;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+#nvPortadaTitulo em { color: #c4cbd0; font-style: normal; }
+#nvPuerta:not(.es-encima) .nv-portada-descripcion {
+  max-width: 48ch;
+  margin: 16px 0 0;
+  color: #edf0f2;
+  line-height: 1.5;
+}
+#nvPuerta:not(.es-encima) .nv-hero-gallery {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: clamp(290px, 34svh, 480px);
+  flex: 1 0 auto;
+  padding: 28px var(--puerta-margen) calc(clamp(26px, 5svh, 54px) + 24px);
+  overflow: hidden;
+}
+#nvPuerta .nv-hero-photos, #nvPuerta .nv-hero-photos img { position: absolute; inset: 0; }
+#nvPuerta .nv-hero-photos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--puerta-oscuro), rgb(13 16 19 / .88) 18%, rgb(13 16 19 / .35) 59%, transparent)
+      top / 100% min(34%, clamp(98px, 18svh, 190px)) no-repeat,
+    linear-gradient(to top, var(--puerta-oscuro), rgb(13 16 19 / .92) 25%, rgb(13 16 19 / .65) 53%, transparent)
+      bottom / 100% min(64%, clamp(245px, 40svh, 400px)) no-repeat;
+}
+#nvPuerta .nv-hero-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+#nvPuerta .nv-hero-photos img.es-activa { opacity: 1; }
+#nvPuerta:not(.es-encima) .nv-portada-filtro {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  width: min(100%, 27rem);
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+#nvPuerta:not(.es-encima) .nv-portada-filtro h2 {
+  margin: 0;
+  color: #fff;
+  text-wrap: balance;
+}
+#nvPuerta:not(.es-encima) .nv-portada-filtro-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+#nvPuerta:not(.es-encima) #nvPortadaPlaca {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / .55) !important;
+  border-radius: 7px !important;
+  background: rgb(13 16 19 / .82) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font: inherit;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+#nvPuerta:not(.es-encima) #nvPortadaPlaca::placeholder {
+  color: #e0e3e6;
+  opacity: 1;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#nvPuerta:not(.es-encima) :is(.nv-portada .nv-portada-filtrar, .nv-portada-plan-boton) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--puerta-amarillo);
+  color: #1b1b1b;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+#nvPuerta:not(.es-encima) :is(.nv-portada .nv-portada-filtrar, .nv-portada-plan-boton):hover { background: #ffc343; }
+#nvPuerta:not(.es-encima) .nv-portada-filtro-error { width: 100%; margin: 0; color: #ffbf9c; }
+
+body.nv-body #nvPuerta:is(.es-acceso-limpio, .es-cuenta-ayuda):not([hidden]):not(.es-encima) .nv-puerta-panel {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  grid-area: cuenta;
+  padding: 32px clamp(22px, 3vw, 74px) !important;
+  overflow: visible !important;
+  background: #f7f8f9 !important;
+}
+#nvPuerta:not(.es-encima) .nv-puerta-cuenta {
+  display: block !important;
+  width: min(100%, 490px);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  scroll-margin-block-start: 16px;
+}
+
+#nvPuerta:not(.es-encima) .nv-puerta-formularios {
+  display: block !important;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 !important;
+}
+#nvPuerta:not(.es-encima) #nvAuthShell {
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: auto !important;
+  min-height: 0 !important;
+  gap: 18px;
+  margin: 0;
+  padding: clamp(20px, 2.3vw, 34px) !important;
+  overflow: visible !important;
+  border: 1px solid #e4e4e4 !important;
+  border-radius: 10px;
+  background: #fff !important;
+  box-shadow: 0 18px 48px rgb(0 0 0 / .045);
+}
+#nvPuerta:not(.es-encima) :is(.nv-auth-identidad-mobile, .nv-auth-navegacion-mobile, .nv-auth-fvc-mobile-wrap) { display: none !important; }
+#nvPuerta:not(.es-encima) #nvPuertaTabs:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  border-radius: 0 !important;
+  background: transparent;
+}
+#nvPuerta:not(.es-encima) #nvPuertaTabs .nv-auth-tab {
+  min-height: 44px;
+  padding: 6px 4px 14px;
+  border: 0;
+  border-bottom: 2px solid #e1e4e6;
+  border-radius: 0 !important;
+  background: transparent;
+  color: #535b60;
+  white-space: normal;
+}
+#nvPuerta:not(.es-encima) #nvPuertaTabs .nv-auth-tab[aria-selected="true"] {
+  border-color: var(--puerta-oscuro);
+  color: var(--puerta-oscuro);
+  font-weight: 700;
+}
+#nvPuerta .nv-login-resumen { margin: 8px 0; text-align: left; color: #535b60; line-height: 1.5; }
+
+#nvPuerta:not(.es-encima) .nv-auth-contenido {
+  display: block !important;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+#nvPuerta:not(.es-encima) .nv-auth-contenido > * { width: 100%; max-width: none; margin-inline: 0; }
+#nvPuerta:not(.es-encima) #nvAccesoCredenciales { display: flex; flex-direction: column; gap: 12px; }
+#nvPuerta:not(.es-encima) #nvAuthShell .nv-auth-intro h2 { margin: 0; color: #1b1b1b; text-align: left; text-transform: none; }
+#nvPuerta:not(.es-encima) #nvAuthShell .nv-auth-intro h2:focus { outline: none !important; box-shadow: none !important; }
+#nvPuerta.es-encima .nv-auth-intro h2 { margin: 0; font-size: 1.375rem; line-height: 1.2; }
+#nvPuerta:not(.es-encima) #nvAuthShell .nv-campo {
+  min-height: 48px;
+  border: 1px solid #d8d8d8 !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+}
+#nvPuerta:not(.es-encima) #nvAuthShell .nv-cta { min-height: 48px; height: auto; border-radius: 7px !important; }
+#nvPuerta:not(.es-encima) .nv-recuperar { justify-self: end; color: var(--puerta-texto-secundario); text-decoration: underline; text-underline-offset: .17em; }
+#nvPuerta:not(.es-encima) .nv-acceso-captcha { display: block; width: 100%; min-width: 0; }
+#nvPuerta:not(.es-encima) :is(#nvTsAcceso, #nvTsRegistro) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+#nvPuerta .nv-site-info-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(48px, 8vw, 140px);
+  width: var(--puerta-ancho);
+  margin-inline: auto;
+}
+#nvPuerta .nv-info-section { min-width: 0; padding-block: var(--puerta-seccion); }
+#nvPuerta .nv-site-info h2 { margin: 0 0 28px; }
+#nvPuerta .nv-site-info h3 { margin: 0; font-weight: 700; line-height: 1.4; }
+#nvPuerta .nv-site-info p { margin: 0; color: var(--puerta-texto-secundario); line-height: 1.55; }
+#nvPuerta .nv-guia-contenido { display: grid; gap: 24px; }
+#nvPuerta .nv-guia-foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  height: auto;
+  max-height: 270px;
+  object-fit: cover;
+  object-position: center;
+}
+#nvPuerta .nv-info-sources > .nv-guia-foto { margin-bottom: 24px; }
+#nvPuerta .nv-info-rows {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding-inline-start: 1.75em;
+  list-style: decimal-leading-zero outside;
+}
+#nvPuerta .nv-info-row { padding-inline-start: 10px; }
+#nvPuerta .nv-info-row::marker { color: #555e66; font-weight: 600; font-variant-numeric: tabular-nums; }
+#nvPuerta .nv-info-row p { margin-top: 4px; max-width: 44ch; }
+#nvPuerta .nv-info-source-group { border-bottom: 1px solid var(--puerta-linea); }
+#nvPuerta .nv-info-source-group:first-child { border-top: 1px solid var(--puerta-linea); }
+#nvPuerta .nv-info-source-group summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 16px;
+  color: var(--puerta-oscuro);
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+}
+#nvPuerta .nv-info-source-group summary::-webkit-details-marker { display: none; }
+#nvPuerta .nv-info-source-group summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  margin-inline: auto 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+#nvPuerta .nv-info-source-group[open] summary::after { transform: rotate(225deg); }
+#nvPuerta .nv-info-source-group svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
+#nvPuerta .nv-info-source-group ul {
+  margin: 0 0 17px 32px;
+  padding: 0;
+  color: var(--puerta-texto-secundario);
+  line-height: 1.6;
+  list-style: none;
+}
+#nvPuerta .nv-info-plans {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 20px clamp(20px, 4vw, 68px);
+  padding-block: clamp(30px, 5vw, 56px);
+  border-block: 1px solid var(--puerta-linea);
+}
+#nvPuerta .nv-info-plans > div { margin-right: auto; }
+#nvPuerta .nv-info-plans h2 { margin-bottom: 6px; }
+#nvPuerta .nv-portada-precio { display: grid; gap: 2px; }
+#nvPuerta #nvPortadaPrecio { color: var(--puerta-oscuro); }
+#nvPuerta .nv-info-legal {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 12px 36px;
+  padding-block: 32px;
+}
+#nvPuerta .nv-info-legal h2 { margin: 0; }
+
+#nvPuerta:not(.es-encima) :is(.nv-portada-filtrar, .nv-portada-plan-boton) svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+#nvPuerta:not(.es-encima) .nv-site-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  width: 100%;
+  padding: 24px max(var(--puerta-margen), calc((100% - 1200px) / 2));
+  border: 0;
+  background: var(--puerta-oscuro);
+  color: #fff;
+}
+#nvPuerta:not(.es-encima) .nv-footer-brand { font-size: var(--puerta-base) !important; font-weight: 750; }
+#nvPuerta:not(.es-encima) .nv-footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0 18px;
+  min-width: 0;
+  max-width: 100%;
+}
+#nvPuerta:not(.es-encima) .nv-footer-links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #eef0f2 !important;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: normal;
+}
+#nvPuerta:not(.es-encima) .nv-footer-links :is(a, button):hover { text-decoration: underline; }
+body.auth-locked :is(#termsModal, #cookiesModal) { z-index: 500; }
+body.auth-locked :is(#termsModal, #cookiesModal) .modal-body {
+  min-height: 0;
+  overflow-wrap: anywhere;
+  overscroll-behavior-y: contain;
+}
+#nvPuerta:not(.es-encima) :is(button, a, input):focus-visible { outline: 2px solid var(--puerta-oscuro); outline-offset: 3px; }
+#nvPuerta:not(.es-encima) .nv-portada :is(button, input):focus-visible { outline-color: #ffbf37 !important; }
+body.auth-locked:has(#nvPuerta.es-encima:not([hidden])) :is(.wa-fab, .wa-menu, .wa-backdrop) { display: none !important; }
+
+/* Conserva el acceso de cambio de contraseña abierto desde la cuenta. */
+#nvPuerta.es-encima :is(.nv-site-header, .nv-site-footer, .nv-site-info, .nv-portada) { display: none !important; }
+#nvPuerta.es-encima { display: block !important; padding: 0 !important; background: #fff !important; }
+#nvPuerta.es-encima .nv-site-main { display: block; width: 100%; }
+#nvPuerta.es-encima .nv-puerta-panel { width: 100% !important; max-width: none !important; min-height: 100svh; margin: 0 !important; background: #fff !important; }
+#nvPuerta.es-encima #nvPuertaVolver:not([hidden]) {
+  position: fixed !important;
+  top: 20px;
+  left: 24px;
+  z-index: 2;
+  display: inline-flex !important;
+  background: #f3f3f3 !important;
+  color: #1b1b1b !important;
+}
+
+@media (max-width: 800px) {
+  #nvPuerta:not(.es-encima) { --puerta-header: 68px; }
+  #nvPuerta:not(.es-encima) .nv-site-entry {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "cabecera" "portada";
+  }
+  #nvPuerta:not(.es-encima) .nv-site-header { padding-block: 10px; }
+  #nvPuerta .nv-guia-enlace { display: none; }
+  #nvPuerta:not(.es-encima) .nv-abrir-acceso-movil {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 3px 0 10px;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #nvPuerta .nv-abrir-acceso-movil::after { content: "↗"; color: var(--puerta-amarillo); }
+  #nvPuerta .nv-abrir-acceso-movil[aria-expanded="true"]::after { content: "↩"; }
+  #nvPuerta:not(.es-encima) .nv-portada-contenido {
+    padding-block: clamp(30px, 6svh, 58px) clamp(4px, calc(6svh - 33px), 16px);
+  }
+  #nvPuerta:not(.es-encima) .nv-hero-gallery {
+    min-height: clamp(300px, 72vw, 450px);
+    padding: 46px var(--puerta-margen) calc(clamp(64px, calc(30svh - 104px), 156px) + env(safe-area-inset-bottom));
+  }
+  #nvPuerta .nv-hero-photos { max-height: min(140vw, calc(100% - 54px)); }
+  #nvPuerta.es-login-abierto:not(.es-encima) .nv-site-main {
+    display: flex;
+    flex-direction: column;
+  }
+  #nvPuerta.es-login-abierto:not(.es-encima) .nv-site-entry {
+    flex: 1 0 auto;
+    min-height: auto;
+    grid-template-areas: "cabecera" "cuenta";
+  }
+  body.nv-body #nvPuerta.es-login-abierto:not(.es-encima) :is(.nv-portada, .nv-site-info) { display: none !important; }
+  body.nv-body #nvPuerta:not([hidden]):not(.es-login-abierto):not(.es-encima) .nv-puerta-panel { display: none !important; }
+  body.nv-body #nvPuerta.es-login-abierto:not(.es-encima):not([hidden]) .nv-puerta-panel {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(16px, 2.5svh, 28px) var(--puerta-margen) !important;
+  }
+  #nvPuerta.es-login-abierto:not(.es-encima) #nvAuthShell {
+    padding-block: 32px !important;
+  }
+  #nvPuerta .nv-site-info-inner { grid-template-columns: minmax(0, 1fr); }
+  #nvPuerta .nv-info-how { padding-bottom: 0; }
+  #nvPuerta .nv-info-legal { flex-wrap: wrap; }
+}
+@media (max-width: 800px), (max-width: 960px) and (max-height: 520px) {
+  #nvPuerta:not(.es-encima) .nv-site-footer {
+    --puerta-base: .875rem;
+    flex: none;
+    padding: 0 max(60px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px, env(safe-area-inset-left));
+  }
+  #nvPuerta:not(.es-encima) :is(.nv-footer-brand, .nv-pie-detalle) { display: none; }
+  #nvPuerta .nv-pie-cookies { text-transform: capitalize; }
+  #nvPuerta:not(.es-encima) .nv-footer-links {
+    width: 100%;
+    justify-content: center;
+    gap: 0 clamp(8px, 3vw, 20px);
+  }
+  #nvPuerta:not(.es-encima) .nv-footer-links :focus-visible {
+    outline-color: var(--puerta-amarillo);
+  }
+}
+@media (max-height: 650px) {
+  #nvPuerta .nv-hero-photos { bottom: 96px; }
+  #nvPuerta .nv-hero-photos img { object-position: center 52%; }
+}
+@media (max-width: 380px) {
+  #nvPuerta:not(.es-encima) { --puerta-portada: clamp(1.75rem, 8.5vw, 2rem); }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #nvPuerta:not(.es-encima) #nvAccesoCredenciales:not([hidden]) { display: flex; }
+  #nvPuerta:not(.es-encima) #nvRegistro:not([hidden]) { display: flex; flex-direction: column; }
+  #nvPuerta:not(.es-encima) #nvRegistro .nv-registro-clave { display: grid; }
+  #nvPuerta:not(.es-encima) #nvRegistro .nv-registro-clave > * { grid-area: auto; }
+}
+@media (max-width: 560px) {
+  #nvPuerta .nv-info-plans { display: grid; grid-template-columns: 1fr auto; }
+  #nvPuerta .nv-info-plans > div { grid-column: 1 / -1; }
+  #nvPuerta .nv-site-info h2 { margin-bottom: 18px; }
+  #nvPuerta .nv-info-legal { display: block; }
+  #nvPuerta:not(.es-encima) #nvRegistro:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  #nvPuerta:not(.es-encima) #nvRegistro > * { grid-area: auto !important; grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nvPuerta:not(.es-encima) .nv-hero-photos img,
+  #nvPuerta:not(.es-encima) .nv-hero-photos img.es-activa { transition: none; transform: none; }
+}

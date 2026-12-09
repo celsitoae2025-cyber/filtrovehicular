@@ -6,7 +6,7 @@
    (js/shared/auth.js), así que el alta, los 5 créditos y el código por
    correo funcionan igual:
 
-     acceso → registro → verificar (código de 6 dígitos) → dentro
+     acceso → registro → verificar (enlace por correo) → dentro
      acceso → olvido (correo) → restablecer (código + contraseña) → dentro
 
    Cambiar la contraseña desde «Mi cuenta» usa el mismo camino de
@@ -23,15 +23,6 @@
 
   function $(id) { return document.getElementById(id); }
 
-  var accesoVerificado = false;
-  var pasoTrasVerificacion = 'acceso';
-  var verificacionAvanzando = false;
-
-  function estadoVerificacion(texto) {
-    var estado = $('nvAccesoVerificacionEstado');
-    if (estado && texto) estado.textContent = texto;
-  }
-
   function actualizarPestanas(paso, visible) {
     var tabs = $('nvPuertaTabs');
     if (!tabs) return;
@@ -43,94 +34,10 @@
     });
   }
 
-  function prepararVerificacionAcceso(mensaje, destino) {
-    pasoTrasVerificacion = destino === 'registro' ? 'registro' : 'acceso';
-    accesoVerificado = false;
-    NV.accesoVerificado = false;
-    verificacionAvanzando = false;
-    var verificacion = $('nvAccesoVerificacion');
-    var credenciales = $('nvAccesoCredenciales');
-    var reintentar = $('nvAccesoReintentar');
-    if (!verificacion || !credenciales) return;
-    document.querySelectorAll('#nvPuerta [data-paso]').forEach(function (formulario) {
-      formulario.hidden = formulario.dataset.paso !== 'acceso';
-    });
-    verificacion.hidden = false;
-    credenciales.hidden = true;
-    if (reintentar) reintentar.hidden = true;
-    actualizarPestanas('acceso', false);
-    var puerta = $('nvPuerta');
-    puerta.dataset.pasoActivo = 'acceso';
-    puerta.classList.remove('es-acceso-limpio');
-    puerta.classList.remove('es-cuenta-ayuda');
-    puerta.classList.add('es-verificacion');
-    estadoVerificacion(mensaje || 'Completa la verificación para continuar.');
-  }
-
-  function habilitarCredenciales() {
-    if (verificacionAvanzando || accesoVerificado) return;
-    if (!C.Turnstile || !C.Turnstile.getToken) {
-      estadoVerificacion('No se pudo cargar la verificación. Revisa tu conexión e inténtalo otra vez.');
-      return;
-    }
-    verificacionAvanzando = true;
-    C.Turnstile.getToken('nvTsAcceso').then(function (token) {
-      if (!token) {
-        verificacionAvanzando = false;
-        prepararVerificacionAcceso('No pudimos completar la verificación. Inténtalo otra vez.', pasoTrasVerificacion);
-        return;
-      }
-      accesoVerificado = true;
-      NV.accesoVerificado = true;
-      verificacionAvanzando = false;
-      var siguiente = pasoTrasVerificacion;
-      pasoTrasVerificacion = 'acceso';
-      $('nvPuerta').classList.remove('es-verificacion');
-      if (siguiente === 'registro' && !encima) {
-        NV.verPuerta('registro');
-      } else {
-        $('nvAccesoVerificacion').hidden = true;
-        $('nvAccesoCredenciales').hidden = false;
-        $('nvPuerta').classList.add('es-acceso-limpio');
-        actualizarPestanas('acceso', !encima);
-        var correo = document.querySelector('#nvAcceso [name="email"]');
-        if (correo && window.matchMedia('(hover: hover)').matches) correo.focus();
-      }
-    }).catch(function () {
-      verificacionAvanzando = false;
-      prepararVerificacionAcceso('No pudimos completar la verificación. Inténtalo otra vez.', pasoTrasVerificacion);
-    });
-  }
-
-  document.addEventListener('consultia:turnstile-verified', function (e) {
-    if (!e.detail || e.detail.containerId !== 'nvTsAcceso' || accesoVerificado || verificacionAvanzando) return;
-    var reintentar = $('nvAccesoReintentar');
-    if (reintentar) reintentar.hidden = true;
-    estadoVerificacion('Verificación completada. Abriendo el acceso…');
-    habilitarCredenciales();
-  });
-  document.addEventListener('consultia:turnstile-error', function (e) {
-    if (!e.detail || e.detail.containerId !== 'nvTsAcceso') return;
-    estadoVerificacion('No se pudo completar la verificación. Revisa tu conexión e inténtalo otra vez.');
-    var reintentar = $('nvAccesoReintentar');
-    if (reintentar) reintentar.hidden = false;
-  });
-  document.addEventListener('consultia:turnstile-script-error', function () {
-    estadoVerificacion('No se pudo cargar la verificación. Revisa tu conexión e inténtalo otra vez.');
-    var reintentar = $('nvAccesoReintentar');
-    if (reintentar) reintentar.hidden = false;
-  });
-  document.addEventListener('consultia:turnstile-expired', function (e) {
-    if (!e.detail || e.detail.containerId !== 'nvTsAcceso') return;
-    var pasoActual = $('nvRegistro') && !$('nvRegistro').hidden ? 'registro' : 'acceso';
-    if (accesoVerificado) prepararVerificacionAcceso('La verificación venció. Confirma de nuevo para continuar.', pasoActual);
-    else estadoVerificacion('La verificación venció. Confirma de nuevo para continuar.');
-  });
-  NV.prepararVerificacionAcceso = prepararVerificacionAcceso;
-
-  /* La verificación de entrada habilita el acceso y el registro. */
+  /* Cada formulario mantiene su verificación visible junto al botón de envío. */
   var CAPTCHA = {
     acceso: 'nvTsAcceso',
+    registro: 'nvTsRegistro',
     verificar: 'nvTsReenvio',
     olvido: 'nvTsOlvido',
     restablecer: 'nvTsReenvioClave'
@@ -229,40 +136,33 @@
   }
 
   /* ── Cambiar de paso ────────────────────────────────────────── */
-  NV.verPuerta = function (paso) {
-    var pasoAnterior = $('nvPuerta').dataset.pasoActivo;
-    if ((paso === 'acceso' || paso === 'registro') && !accesoVerificado) {
-      pasoTrasVerificacion = paso;
-      paso = 'acceso';
-    }
+  NV.verPuerta = function (paso, irACuenta) {
+    var puerta = $('nvPuerta');
+    var pasoAnterior = puerta.dataset.pasoActivo;
     var formularios = document.querySelectorAll('#nvPuerta [data-paso]');
-    var existe = false;
+    var activo;
     formularios.forEach(function (f) {
       var es = f.dataset.paso === paso;
       f.hidden = !es;
       if (es) {
-        existe = true;
+        activo = f;
         if (pasoAnterior !== paso) {
           f.querySelectorAll('.nv-error').forEach(function (aviso) { aviso.hidden = true; aviso.textContent = ''; });
         }
       }
     });
-    if (!existe) return NV.verPuerta('acceso');
+    if (!activo) return NV.verPuerta('acceso', irACuenta);
 
-    var puerta = $('nvPuerta');
-    if (puerta) puerta.dataset.pasoActivo = paso;
+    puerta.dataset.pasoActivo = paso;
     puerta.classList.toggle('es-cuenta-ayuda', !encima && ['verificar', 'olvido', 'restablecer'].indexOf(paso) !== -1);
-    if (paso !== 'acceso' || accesoVerificado) puerta.classList.remove('es-verificacion');
-    if (paso === 'acceso') {
-      if (!accesoVerificado) prepararVerificacionAcceso(undefined, pasoTrasVerificacion);
-      else {
-        $('nvAccesoVerificacion').hidden = true;
-        $('nvAccesoCredenciales').hidden = false;
-        puerta.classList.add('es-acceso-limpio');
-      }
-    } else {
-      if (paso === 'registro') puerta.classList.add('es-acceso-limpio');
-      else puerta.classList.remove('es-acceso-limpio');
+    puerta.classList.remove('es-verificacion');
+    puerta.classList.toggle('es-acceso-limpio', paso === 'acceso' || paso === 'registro');
+    if (!encima && (irACuenta || paso !== 'acceso')) puerta.classList.add('es-login-abierto');
+    var abrirAccesoMovil = $('nvAbrirAccesoMovil');
+    if (abrirAccesoMovil) {
+      var abierto = puerta.classList.contains('es-login-abierto');
+      abrirAccesoMovil.setAttribute('aria-expanded', String(abierto));
+      abrirAccesoMovil.textContent = abierto ? 'Volver al inicio' : 'Iniciar sesión';
     }
 
     /* Desde Mi cuenta solo se cambia la contraseña: sin enlaces a
@@ -270,18 +170,28 @@
     $('nvPuertaVolver').hidden = !encima;
     document.querySelectorAll('#nvPuerta [data-solo-fuera]').forEach(function (el) { el.hidden = encima; });
 
-    var mostrarTabs = !encima && accesoVerificado && (paso === 'registro' || paso === 'acceso');
+    var mostrarTabs = !encima && (paso === 'registro' || paso === 'acceso');
     actualizarPestanas(paso, mostrarTabs);
-    if (C.Turnstile && CAPTCHA[paso] && (paso !== 'acceso' || !accesoVerificado)) C.Turnstile.render(CAPTCHA[paso]);
-    if (puerta) {
-      puerta.scrollTop = 0;
-      puerta.querySelector('.nv-auth-contenido').scrollTop = 0;
-    }
-    window.scrollTo(0, 0);
+    var accesoOcultoEnMovil = !encima && window.matchMedia('(max-width: 800px)').matches && !puerta.classList.contains('es-login-abierto');
+    if (C.Turnstile && CAPTCHA[paso] && !accesoOcultoEnMovil) C.Turnstile.render(CAPTCHA[paso]);
+    puerta.querySelector('.nv-auth-contenido').scrollTop = 0;
     refrescarReenvios();
 
-    var primero = document.querySelector('#nvPuerta [data-paso="' + paso + '"] input:not([readonly]):not([type="checkbox"])');
-    if (primero && window.matchMedia('(hover: hover)').matches) primero.focus();
+    if (encima || irACuenta || (pasoAnterior && pasoAnterior !== paso)) {
+      var cuenta = $('nvCuentaAcceso');
+      var titulo = activo.querySelector('.nv-auth-intro h2');
+      var tabActivo = mostrarTabs && $('nvPuertaTabs').contains(document.activeElement);
+      if (titulo && !tabActivo) {
+        titulo.tabIndex = -1;
+        titulo.focus({ preventScroll: true });
+      }
+      if (encima) puerta.scrollTop = 0;
+      else if (window.matchMedia('(max-width: 800px)').matches) window.scrollTo(0, 0);
+      else {
+        var top = cuenta.getBoundingClientRect().top;
+        if (irACuenta || top < 0 || top > window.innerHeight - 120) cuenta.scrollIntoView({ block: 'start' });
+      }
+    }
   };
 
   /* Desde «Mi cuenta»: la puerta sale encima, en el paso de pedir el
@@ -341,18 +251,16 @@
       var boton = $('nvRegistroBtn');
       ocupado(boton, true, 'Creando…');
       try {
-        var token = await tokenAntiBot('acceso');
+        var token = await tokenAntiBot('registro');
         if (!token) {
-          NV.prepararVerificacionAcceso('Completa la verificación de seguridad para crear tu cuenta.', 'registro');
+          error('nvRegistroError', 'Completa la verificación de seguridad para crear tu cuenta.');
           return;
         }
         var res = await C.Auth.signUp({
           email: correo, password: clave, full_name: nombre, phone: telefono, captchaToken: token
         });
-        quemarToken('acceso');
+        quemarToken('registro');
         if (res.error) throw res.error;
-        accesoVerificado = false;
-        NV.accesoVerificado = false;
         correoAlta = correo;
         $('nvVerificarCorreo').textContent = correo;
         form.reset();
@@ -362,8 +270,8 @@
           if (C.Turnstile && C.Turnstile.LOCAL_TEST_MODE) {
             error('nvRegistroError', traducir(ex && ex.message));
           } else {
-            quemarToken('acceso');
-            NV.prepararVerificacionAcceso('La verificación venció. Completa el control otra vez para crear tu cuenta.', 'registro');
+            quemarToken('registro');
+            error('nvRegistroError', 'La verificación venció. Complétala de nuevo para crear tu cuenta.');
           }
         } else {
           error('nvRegistroError', traducir(ex && ex.message));
@@ -539,7 +447,33 @@
   function iniciarPuerta() {
     if (puertaIniciada) return;
     puertaIniciada = true;
-    NV.pasoInicial = pasoDeLaDireccion() || 'acceso';
+    NV.pasoInicial = pasoDeLaDireccion();
+    var enlaceGuia = document.querySelector('.nv-guia-enlace');
+    if (enlaceGuia) enlaceGuia.addEventListener('click', function (evento) {
+      evento.preventDefault();
+      var guia = $('nvInfoHowTitle');
+      guia.focus({ preventScroll: true });
+      guia.scrollIntoView({ block: 'start' });
+    });
+    var abrirAccesoMovil = $('nvAbrirAccesoMovil');
+    if (abrirAccesoMovil) abrirAccesoMovil.addEventListener('click', function () {
+      var puerta = $('nvPuerta');
+      if (puerta.classList.contains('es-login-abierto')) {
+        puerta.classList.remove('es-login-abierto');
+        NV.verPuerta('acceso');
+        abrirAccesoMovil.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+        return;
+      }
+      NV.verPuerta('acceso', true);
+    });
+    var anchoMovil = window.matchMedia('(max-width: 800px)');
+    anchoMovil.addEventListener('change', function (evento) {
+      var puerta = $('nvPuerta');
+      if (evento.matches || puerta.hidden || encima || !C.Turnstile) return;
+      var captcha = CAPTCHA[puerta.dataset.pasoActivo];
+      if (captcha) C.Turnstile.render(captcha);
+    });
 
     // Algunos teclados reducen solo la parte visible del navegador.
     var vista = window.visualViewport;
@@ -694,23 +628,12 @@
     conectarRestablecer();
     soloDigitos();
 
-    var reintentarAcceso = $('nvAccesoReintentar');
-    if (reintentarAcceso && !reintentarAcceso.dataset.conectado) {
-      reintentarAcceso.dataset.conectado = '1';
-      reintentarAcceso.addEventListener('click', function () {
-        reintentarAcceso.hidden = true;
-        estadoVerificacion('Cargando la verificación de seguridad...');
-        if (C.Turnstile) C.Turnstile.render('nvTsAcceso');
-      });
-    }
-
     /* Términos, cookies y recibo: los modales de siempre. Se conectan
        aquí porque la puerta ya los enlaza antes de entrar. */
     if (C.initOverlays) C.initOverlays();
   }
   document.addEventListener('fv:entry-ready', iniciarPuerta);
   document.addEventListener('DOMContentLoaded', iniciarPuerta);
-
   /* Estos módulos se descargan después de preparar los formularios. */
   document.addEventListener('DOMContentLoaded', function () {
     if (C.initWhatsappSupport) C.initWhatsappSupport();

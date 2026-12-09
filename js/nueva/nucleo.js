@@ -353,12 +353,19 @@
      instalar y el de WhatsApp lo miran. */
   function enseñarAcceso() {
     $('nvApp').hidden = true;
-    $('nvPuerta').hidden = false;
+    var puerta = $('nvPuerta');
+    if (puerta.hidden) puerta.classList.remove('es-login-abierto');
+    puerta.hidden = false;
     document.body.classList.add('auth-locked');
-    if (NV.verPuerta) { NV.verPuerta(NV.pasoInicial || 'acceso'); return; }
+    if (NV.verPuerta) {
+      var paso = NV.pasoInicial;
+      NV.pasoInicial = null;
+      NV.verPuerta(paso || 'acceso', !!paso);
+      return;
+    }
     if (C.Turnstile) C.Turnstile.render('nvTsAcceso');
     var correo = document.querySelector('#nvAcceso [name="email"]');
-    if (correo && window.matchMedia('(hover: hover)').matches) correo.focus();
+    if (correo && window.matchMedia('(hover: hover)').matches) correo.focus({ preventScroll: true });
   }
   NV.enseñarAcceso = enseñarAcceso;
 
@@ -387,14 +394,12 @@
       btn.disabled = true;
       btn.innerHTML = '<span class="nv-giro" aria-hidden="true"></span>Entrando…';
       var envioIntentado = false;
-      var conservarPantalla = false;
       var mensajeDeError = '';
       try {
         var token = C.Turnstile ? await C.Turnstile.getToken('nvTsAcceso') : null;
         if (!token) throw new Error('captcha verification required');
         envioIntentado = true;
         var res = await C.Auth.signIn(email, pass, !!form.remember.checked, token);
-        if (C.Turnstile) C.Turnstile.reset('nvTsAcceso');
         if (res.error) throw res.error;
         form.password.value = '';
         await entrarALaApp();
@@ -405,25 +410,17 @@
         if (/email not confirmed/i.test((ex && ex.message) || '')) {
           if (NV.pendienteDeActivar) {
             NV.pendienteDeActivar(email);
-            conservarPantalla = true;
             if (NV.reenviarActivacion) await NV.reenviarActivacion();
             return;
           }
         }
-        if (/captcha/i.test((ex && ex.message) || '') && !envioIntentado && NV.prepararVerificacionAcceso) {
-          if (C.Turnstile) C.Turnstile.reset('nvTsAcceso');
-          NV.prepararVerificacionAcceso('Completa de nuevo la verificación de seguridad para continuar.', 'acceso');
-        } else {
-          mensajeDeError = traducir(ex && ex.message);
-          err.textContent = mensajeDeError;
-          err.hidden = false;
-        }
+        mensajeDeError = /captcha/i.test((ex && ex.message) || '') && !envioIntentado
+          ? 'Completa la verificación de seguridad para continuar.'
+          : traducir(ex && ex.message);
+        err.textContent = mensajeDeError;
+        err.hidden = false;
       } finally {
-        if (envioIntentado && !NV.usuario && !conservarPantalla && NV.prepararVerificacionAcceso &&
-            !(C.Turnstile && C.Turnstile.LOCAL_TEST_MODE)) {
-          if (C.Turnstile) C.Turnstile.reset('nvTsAcceso');
-          NV.prepararVerificacionAcceso((mensajeDeError ? mensajeDeError + ' ' : '') + 'Verifica de nuevo para intentar iniciar sesión.');
-        }
+        if (C.Turnstile) C.Turnstile.reset('nvTsAcceso');
         btn.disabled = false;
         btn.textContent = 'Iniciar sesión';
       }

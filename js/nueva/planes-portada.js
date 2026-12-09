@@ -36,7 +36,7 @@
       destinoElegido = true;
       dialogo.close();
       history.replaceState(null, '', location.pathname + location.search + '#pagos');
-      NV.verPuerta(boton.dataset.planesDestino);
+      NV.verPuerta(boton.dataset.planesDestino, true);
     });
   });
 })();
