@@ -197,11 +197,13 @@ test('la espera muestra un estado accesible y se reemplaza al recibir el resulta
   assert.match(s.elements['filter-result-body'].innerHTML, /role="status"/);
   assert.equal(s.elements['filter-result'].hidden, false);
   assert.equal(s.elements['filter-consultar'].disabled, true);
+  assert.equal(s.elements['filter-consultar'].hidden, true);
   deliver({ parsed: { raw: 'PLACA ABC123, resultado de la prueba local.', secciones: [], medios: [] }, costo_deducido: 0 });
   await running;
   assert.doesNotMatch(s.elements['filter-result-body'].innerHTML, /fv-query-loading/);
   assert.equal(s.elements['filter-consultar'].disabled, false);
   assert.equal(s.elements['filter-input'].disabled, false);
+  assert.equal(s.elements['filter-consultar'].hidden, false);
 });
 
 test('Vehicular reúne las categorías, elimina duplicados y conserva variantes de texto y PDF', async () => {

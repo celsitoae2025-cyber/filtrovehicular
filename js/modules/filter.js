@@ -864,7 +864,7 @@
     if (status) {
       status.classList.remove('status-empty', 'status-ok');
       status.classList.add('status-loading');
-      status.innerHTML = '<span class="status-dot"></span> Consultando';
+      status.textContent = '';
     }
   }
 
@@ -955,15 +955,7 @@
     var estados = controles.map(function (el) { return el.disabled; });
     controles.forEach(function (el) { el.disabled = true; });
     btn.disabled = true;
-    btn.dataset.orig = btn.dataset.orig || btn.innerHTML;
-    /* Se fija el ancho ANTES de cambiar el texto: «Consultando…» es
-       mas largo que «Consultar» y el boton empujaba lo de al lado. */
-    btn.style.minWidth = btn.offsetWidth + 'px';
-    btn.classList.add('is-cargando');
-    btn.setAttribute('aria-busy', 'true');
-    /* Sin círculo girando: lo que avisa que sigue trabajando son los tres
-       puntos, que saltan uno detrás de otro (nv-puntos, en nueva.css). */
-    btn.innerHTML = 'Consultando<span class="nv-puntos" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>';
+    btn.hidden = true;
     mostrarCargando();
 
     try {
@@ -998,10 +990,7 @@
       consultaEnCurso = false;
       controles.forEach(function (el, i) { el.disabled = estados[i]; });
       btn.disabled = false;
-      btn.classList.remove('is-cargando');
-      btn.removeAttribute('aria-busy');
-      btn.style.minWidth = '';
-      btn.innerHTML = btn.dataset.orig;
+      btn.hidden = false;
     }
   }
 

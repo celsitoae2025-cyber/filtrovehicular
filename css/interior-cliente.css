@@ -241,6 +241,8 @@ body.nv-body #nvApp .nv-panel-cuenta :is(.nv-nav,.nv-categoria-lado,.nv-boton-me
 /* La ficha recibida sigue en papel blanco con su propia estructura. */
 body.nv-body #nvApp .nv-resultado .result-header { background: var(--fv-grafito) !important; color: white !important; }
 body.nv-body #nvApp .nv-resultado .result-header h3 { color: white; }
+body.nv-body #nvApp #filter-consultar[hidden],
+body.nv-body #nvApp .nv-buscador.es-nm:has(#filter-consultar[hidden]) { display: none !important; }
 body.nv-body #nvApp .nv-resultado .cr-sect > h4 { border-inline-start: 3px solid var(--fv-amarillo); padding-inline-start: 10px; }
 body.nv-body #nvApp .fv-query-loading {
   max-width: none;
@@ -285,7 +287,20 @@ body.fv-pago .card .btn { background: var(--fv-amarillo) !important; border-colo
   body.nv-body #nvApp .nv-op { padding: 14px; }
 }
 @media (max-width: 900px) {
-  body.nv-body #nvApp .nv-abajo { background: var(--fv-carbon) !important; border-color: #384147 !important; }
+  body.nv-body:has(#nvApp:not([hidden])) { --fv-alto-barra-inferior: calc(71px + env(safe-area-inset-bottom, 0px)); }
+  body.nv-body #nvApp { --pl-alto-nav: var(--fv-alto-barra-inferior); }
+  body.nv-body #nvApp .nv-abajo {
+    container: navegacion-inferior / inline-size;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right));
+    background: var(--fv-carbon) !important;
+    border-color: #384147 !important;
+  }
+  body.nv-body:has(#nvApp:not([hidden])) .wa-fab {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(var(--fv-altura-nav-visible, var(--fv-alto-barra-inferior)) + 12px);
+  }
+  body.nv-body #nvApp .nv-contenido { padding-bottom: calc(var(--fv-altura-nav-visible, var(--pl-alto-nav)) + 56px + var(--pl-margen-contenido)); }
   body.nv-body #nvApp .nv-abajo a { color: #d1d7da !important; }
   body.nv-body #nvApp .nv-abajo a.es-activo { color: var(--fv-amarillo) !important; background: var(--fv-grafito) !important; }
 }
@@ -308,11 +323,19 @@ body.fv-pago .card .btn { background: var(--fv-amarillo) !important; border-colo
   body.fv-pago .card .wa { margin-top: 8px; padding: 6px 10px; line-height: 1.4; }
 }
 @media (max-width: 600px), (max-width: 900px) and (max-height: 520px) {
-  body.nv-body #nvApp { --pl-alto-nav: calc(57px + env(safe-area-inset-bottom, 0px)); }
+  body.nv-body:has(#nvApp:not([hidden])) { --fv-alto-barra-inferior: calc(57px + env(safe-area-inset-bottom, 0px)); }
   body.nv-body #nvApp .nv-barra { min-height: 56px; padding-block: 5px; }
   body.nv-body #nvApp .nv-abajo { padding-block: 4px calc(4px + env(safe-area-inset-bottom, 0px)); }
   body.nv-body #nvApp .nv-abajo a { min-height: 48px; padding-block: 2px; gap: 2px; }
-  body.nv-body:has(#nvApp:not([hidden])) .wa-fab { bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+}
+@container navegacion-inferior (max-width: 17rem) {
+  body.nv-body #nvApp .nv-abajo a {
+    grid-column: span 2;
+    flex-direction: row;
+    gap: 6px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .nv-carga-linea::before, .nv-carga-fila::before { animation: none; }

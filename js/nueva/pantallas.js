@@ -298,6 +298,11 @@
     });
     var barra = document.querySelector('#nvApp .nv-barra');
     var navegacion = document.querySelector('#nvApp .nv-abajo');
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () {
+        document.body.style.setProperty('--fv-altura-nav-visible', navegacion.offsetHeight + 'px');
+      }).observe(navegacion, { box: 'border-box' });
+    }
     var botonBusqueda = $('nvAbrirBusqueda');
     var panelBusqueda = $('nvPanelBusqueda');
     var campoBusqueda = $('nvBuscarConsulta');
