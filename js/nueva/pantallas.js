@@ -835,15 +835,14 @@
     var mejor = PAQUETES.reduce(function (a, b) { return (b.precio / b.creditos) < (a.precio / a.creditos) ? b : a; });
     $('nvPaquetes').innerHTML = PAQUETES.map(function (p) {
       var es = p === mejor;
-      return '<article class="nv-paq' + (es ? ' es-mejor' : '') + '">' +
-        '<div class="nv-paq-top"><span>Paquete</span>' +
-          (es ? '<span class="nv-paq-mejor">Mejor precio</span>' : '') + '</div>' +
-        '<div class="nv-paq-cred"><strong>' + NV.numero(p.creditos) + '</strong><span>créditos</span></div>' +
+      return '<li class="nv-paq">' +
+        '<div class="nv-paq-cred"><strong>' + NV.numero(p.creditos) + ' créditos</strong>' +
+          (es ? '<small class="nv-paq-mejor">Mejor precio</small>' : '') + '</div>' +
         '<div class="nv-paq-precio"><span>' + NV.soles(p.precio) + '</span>' +
           '<small>' + NV.soles(p.precio / p.creditos * 100) + ' por 100 créditos</small></div>' +
         '<button type="button" class="nv-cta nv-cta-chica" data-plan="' + p.id +
           '" aria-label="Comprar ' + NV.numero(p.creditos) + ' créditos por ' + NV.soles(p.precio) + '"><span>Comprar</span></button>' +
-      '</article>';
+      '</li>';
     }).join('');
   }
 
@@ -853,7 +852,7 @@
     botones.forEach(function (b) { b.disabled = true; });
     $('nvCompraEspera').hidden = false;
     boton.setAttribute('aria-busy', 'true');
-    boton.innerHTML = '<span>Abriendo pago…</span><i><span class="nv-giro"></span></i>';
+    boton.textContent = 'Abriendo…';
     try {
       var res = await sb().functions.invoke('crear-preferencia', { body: { plan_id: planId } });
       if (res.error) throw res.error;

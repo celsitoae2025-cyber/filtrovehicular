@@ -46,8 +46,7 @@
   :is(#nvApp, #adminApp, .fv-pago .card, .fv-verificar .caja) :is(
     .nv-barra-titulo, .nv-explorar-cab h2, .nv-pagina-intro h2, .nv-compra-intro h2, .nv-veh-intro h2,
     .nv-regiones-encabezado h1, .nv-fvc-titulo, .ad-cab-titulo, .admin-panel-title,
-    .nv-metrica strong, .nv-saldo-importe strong, .nv-paq-cred strong,
-    .nv-paq-precio > span, .nv-compra-saldo strong, .nv-libre-resumen strong,
+    .nv-metrica strong, .nv-saldo-importe strong, .nv-compra-saldo strong, .nv-libre-resumen strong,
     .ad-cifra strong, .kpi-value, .users-stat-value, .nv-perfil strong,
     .nv-avatar-xl, .cr-tit
   ),
@@ -656,29 +655,50 @@ body.nv-body #nvApp .nv-veh-info small { color: var(--pl-secundario); }
 body.nv-body #nvApp .nv-veh-acciones { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* Paquetes y recargas. */
-body.nv-body #nvApp .nv-compra-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0; border: 0 !important; background: transparent !important; color: var(--pl-tinta) !important; }
-body.nv-body #nvApp .nv-compra-intro h2 { margin: 4px 0 8px; }
-body.nv-body #nvApp .nv-compra-intro p { margin: 0; color: var(--pl-secundario) !important; }
-body.nv-body #nvApp .nv-compra-kicker { color: var(--pl-secundario); letter-spacing: .06em; }
-body.nv-body #nvApp .nv-compra-saldo { padding: 12px 16px; border: 1px solid var(--pl-linea); border-radius: 8px; background: #fff !important; color: var(--pl-tinta) !important; }
-body.nv-body #nvApp .nv-compra-saldo :is(span,small) { color: var(--pl-secundario) !important; }
-body.nv-body #nvApp .nv-compra-seccion { display: grid; gap: 12px; }
-body.nv-body #nvApp .nv-compra-seccion-cab { margin: 0; }
-body.nv-body #nvApp .nv-paquetes { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
-body.nv-body #nvApp .nv-paq { display: flex; flex-direction: column; gap: 20px; padding: 20px; }
-body.nv-body #nvApp .nv-paq.es-mejor { border-color: var(--pl-foco) !important; background: #fff !important; }
-body.nv-body #nvApp .nv-paq-top { min-height: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
-body.nv-body #nvApp .nv-paq-mejor { padding: 3px 6px; background: var(--pl-campo) !important; color: var(--pl-tinta) !important; white-space: nowrap; }
-body.nv-body #nvApp .nv-paq-cred { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; }
-body.nv-body #nvApp .nv-paq-precio { display: grid; gap: 3px; margin-top: auto; }
-body.nv-body #nvApp .nv-paq-precio small { color: var(--pl-secundario); }
-body.nv-body #nvApp .nv-paq .nv-cta { width: 100%; }
-body.nv-body #nvApp .nv-libre { display: grid; grid-template-columns: minmax(160px,260px) minmax(120px,1fr) auto; align-items: end; gap: 20px; padding: 22px; }
-body.nv-body #nvApp .nv-libre-cab { grid-column: 1 / -1; }
-body.nv-body #nvApp .nv-libre-cab :is(h3,p) { margin: 0; }
-body.nv-body #nvApp .nv-libre-cab p { margin-top: 4px; color: var(--pl-secundario); }
-body.nv-body #nvApp .nv-libre-campo { display: grid; gap: 6px; }
-body.nv-body #nvApp .nv-libre-resumen { align-self: center; gap: 4px; }
+body.nv-body #nvApp [data-pantalla=pagos] {
+  container: compra / inline-size;
+  --nv-compra-margen: clamp(12px, 2vw, 22px);
+}
+body.nv-body #nvApp .nv-compra-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+body.nv-body #nvApp .nv-compra-intro h2 { margin: 0; }
+body.nv-body #nvApp .nv-compra-saldo { min-width: 0; padding: 0; border: 0; text-align: end; }
+body.nv-body #nvApp .nv-compra-disponible { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: end; gap: 0 5px; overflow-wrap: anywhere; }
+body.nv-body #nvApp .nv-compra-disponible strong { margin: 0; }
+body.nv-body #nvApp .nv-compra-opciones { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; }
+body.nv-body #nvApp .nv-compra-seccion {
+  min-width: 0; gap: 0; overflow: hidden;
+  border: 1px solid var(--pl-linea); border-radius: var(--pl-radio); background: var(--pl-papel);
+}
+body.nv-body #nvApp .nv-compra-seccion-cab { margin: 0; padding: 14px var(--nv-compra-margen); }
+body.nv-body #nvApp .nv-paquetes { container: paquetes / inline-size; display: block; margin: 0; padding: 0; list-style: none; }
+body.nv-body #nvApp .nv-paq {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "cantidad accion" "precio accion";
+  align-items: center; gap: 3px 10px; padding: 10px var(--nv-compra-margen);
+  border: 0 !important; border-top: 1px solid var(--pl-linea) !important;
+}
+body.nv-body #nvApp .nv-paq-cred { grid-area: cantidad; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+body.nv-body #nvApp .nv-paq-precio { grid-area: precio; display: grid; gap: 0; margin: 0; }
+body.nv-body #nvApp .nv-paq-precio small, body.nv-body #nvApp #nvLibreAyuda { color: var(--pl-secundario); }
+body.nv-body #nvApp .nv-paq .nv-cta { grid-area: accion; width: auto; max-width: 100%; justify-self: end; }
+body.nv-body #nvApp .nv-libre { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 8px; padding: 16px var(--nv-compra-margen); }
+body.nv-body #nvApp .nv-libre-cab h3 { margin: 0 0 8px; }
+body.nv-body #nvApp .nv-libre-campo { display: grid; gap: 4px; }
+body.nv-body #nvApp .nv-libre-resumen { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 6px 0 0; padding: 12px 0 4px; border-top: 1px solid var(--pl-linea); }
+body.nv-body #nvApp .nv-libre-resumen strong { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+body.nv-body #nvApp #nvLibreIr { justify-self: start; max-width: 100%; }
+@container compra (min-width: 52rem) {
+  body.nv-body #nvApp .nv-compra-opciones { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+@container compra (max-width: 23rem) {
+  body.nv-body #nvApp .nv-compra-saldo { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 8px; width: 100%; }
+}
+@container paquetes (min-width: 27rem) {
+  body.nv-body #nvApp .nv-paq { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto; grid-template-areas: "cantidad precio accion"; }
+}
+@container paquetes (max-width: 15rem) {
+  body.nv-body #nvApp .nv-paq { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cantidad" "precio" "accion"; }
+  body.nv-body #nvApp .nv-paq .nv-cta { justify-self: start; }
+}
 body.nv-body #nvApp .nv-pagos > summary { display: flex; align-items: center; gap: 16px; min-height: 84px; padding: 18px 22px; }
 body.nv-body #nvApp .nv-pagos-info { margin-right: auto; }
 body.nv-body #nvApp .nv-nota-legal { max-width: 900px; margin: 0; color: var(--pl-secundario); line-height: 1.7; }
@@ -710,7 +730,6 @@ body.nv-body #nvApp .nv-menu-ir { margin-left: auto; }
 
 /* Adaptación estructural, sin reducir el texto para encajar. */
 @media (max-width: 1450px) {
-  body.nv-body #nvApp .nv-paquetes { grid-template-columns: repeat(2,minmax(0,1fr)); }
   body.nv-body #nvApp .nv-sunarp-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 1200px) {
@@ -724,8 +743,6 @@ body.nv-body #nvApp .nv-menu-ir { margin-left: auto; }
   body.nv-body #nvApp .nv-veh-form { grid-template-columns: minmax(130px,200px) minmax(0,1fr); }
   body.nv-body #nvApp #nvVehGuardar { grid-column: 1 / -1; justify-self: start; }
   body.nv-body #nvApp .nv-veh-lista { grid-template-columns: minmax(0,1fr); }
-  body.nv-body #nvApp .nv-libre { grid-template-columns: minmax(0,1fr) auto; }
-  body.nv-body #nvApp #nvLibreIr { grid-column: 1 / -1; }
   body.nv-body #nvApp .nv-catalogo { --pl-catalogo-columnas: 2; }
 }
 @media (min-width:901px) and (max-width:1100px) {
@@ -810,26 +827,6 @@ body.nv-body #nvApp .nv-menu-ir { margin-left: auto; }
   body.nv-body #nvApp .nv-veh-card { grid-template-columns: 32px minmax(0,1fr); gap: 10px; padding: 12px; }
   body.nv-body #nvApp .nv-veh-icono { width: 32px; height: 32px; }
   body.nv-body #nvApp .nv-veh-icono svg { width: 22px; height: 22px; }
-  body.nv-body #nvApp .nv-compra-intro { flex-direction: column; align-items: stretch; gap: 10px; }
-  body.nv-body #nvApp .nv-compra-kicker { display: none; }
-  body.nv-body #nvApp .nv-compra-intro h2 { margin: 0 0 4px; }
-  body.nv-body #nvApp .nv-compra-saldo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 12px; }
-  body.nv-body #nvApp .nv-paquetes { grid-template-columns: minmax(0,1fr); gap: 8px; }
-  body.nv-body #nvApp .nv-paq {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "creditos compra" "precio compra";
-    align-items: center;
-    gap: 4px 12px;
-    padding: 12px;
-  }
-  body.nv-body #nvApp .nv-paq.es-mejor { grid-template-areas: "mejor compra" "creditos compra" "precio compra"; }
-  body.nv-body #nvApp :is(.nv-paq:not(.es-mejor) .nv-paq-top,.nv-paq-top > span:first-child) { display: none; }
-  body.nv-body #nvApp .nv-paq-top { grid-area: mejor; min-height: 0; justify-content: flex-start; }
-  body.nv-body #nvApp .nv-paq-cred { grid-area: creditos; column-gap: 5px; }
-  body.nv-body #nvApp .nv-paq-precio { grid-area: precio; gap: 0; margin: 0; }
-  body.nv-body #nvApp .nv-paq .nv-cta { grid-area: compra; width: auto; }
-  body.nv-body #nvApp .nv-libre { padding: 12px; gap: 10px; }
   body.nv-body #nvApp .nv-pagos > summary {
     flex-wrap: wrap;
     gap: 4px 8px;

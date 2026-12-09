@@ -69,10 +69,10 @@
 <link rel="stylesheet" href="css/puerta-entrada.css?v=30">
 <link rel="stylesheet" href="css/sistema-visual.css?v=11">
 <link rel="stylesheet" href="css/interfaz-tipografia.css?v=24">
-<link rel="stylesheet" href="css/plataforma.css?v=44">
+<link rel="stylesheet" href="css/plataforma.css?v=45">
 <link rel="stylesheet" href="css/resultados-texto.css?v=4">
 <link rel="stylesheet" href="css/redisenio-acceso.css?v=29">
-<link rel="stylesheet" href="css/interior-cliente.css?v=5">
+<link rel="stylesheet" href="css/interior-cliente.css?v=6">
 <link rel="stylesheet" href="css/escala-tipografica.css?v=1">
 </head>
 <body class="nv-body">
@@ -743,38 +743,31 @@
 
       <!-- ═══ PAGOS ═══ -->
       <section class="nv-pantalla" data-pantalla="pagos" hidden>
-        <div class="nv-compra-intro">
-          <div>
-            <h2>Compra créditos</h2>
-            <p>Elige un paquete o una recarga personalizada.</p>
-          </div>
+        <header class="nv-compra-intro">
+          <h2>Compra de créditos</h2>
           <div class="nv-compra-saldo">
             <span>Saldo actual</span>
-            <strong data-saldo>—</strong>
-            <small data-saldo-uni>créditos</small>
+            <div class="nv-compra-disponible"><strong data-saldo>—</strong> <small data-saldo-uni>créditos</small></div>
           </div>
-        </div>
+        </header>
 
-        <div class="nv-compra-seccion">
-          <div class="nv-compra-seccion-cab">
-            <h3>Paquetes</h3>
-          </div>
-          <div class="nv-paquetes" id="nvPaquetes"></div>
-          <p class="nv-carga-fila" id="nvCompraEspera" role="status" hidden>Abriendo el pago en Mercado Pago…</p>
-        </div>
+        <div class="nv-compra-opciones">
+          <section class="nv-compra-seccion" aria-labelledby="nvPaquetesTitulo">
+            <div class="nv-compra-seccion-cab"><h3 id="nvPaquetesTitulo">Paquetes disponibles</h3></div>
+            <ul class="nv-paquetes" id="nvPaquetes" aria-labelledby="nvPaquetesTitulo"></ul>
+            <p class="nv-carga-fila" id="nvCompraEspera" role="status" hidden>Abriendo el pago en Mercado Pago…</p>
+          </section>
 
-        <div class="nv-libre">
-          <div class="nv-libre-cab">
-            <h3>Otra cantidad</h3>
-            <p>Desde 400 créditos. La recarga se coordina por WhatsApp.</p>
-          </div>
-          <label class="nv-libre-campo" for="nvLibreCreditos">
-            <span>Créditos</span>
-            <input class="nv-campo nv-campo-chico" id="nvLibreCreditos" type="number" min="400" step="10" inputmode="numeric" placeholder="Ej.: 500" aria-describedby="nvLibreAyuda">
+          <section class="nv-libre" aria-labelledby="nvPersonalizadaTitulo">
+            <div class="nv-libre-cab"><h3 id="nvPersonalizadaTitulo">Recarga personalizada</h3></div>
+            <label class="nv-libre-campo" for="nvLibreCreditos">
+              <span>Cantidad de créditos</span>
+              <input class="nv-campo nv-campo-chico" id="nvLibreCreditos" type="number" min="400" step="10" inputmode="numeric" placeholder="Ej.: 500" aria-describedby="nvLibreAyuda">
+            </label>
             <small id="nvLibreAyuda" aria-live="polite">Mínimo 400, en múltiplos de 10.</small>
-          </label>
-          <div class="nv-libre-resumen"><span>Total estimado</span><strong id="nvLibreTotal" aria-live="polite">S/ 0.00</strong></div>
-          <a class="nv-cta nv-cta-chica es-inactivo" id="nvLibreIr" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Solicitar por WhatsApp</span></a>
+            <div class="nv-libre-resumen"><span>Total estimado</span><strong id="nvLibreTotal" aria-live="polite">S/ 0.00</strong></div>
+            <a class="nv-cta nv-cta-chica es-inactivo" id="nvLibreIr" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Solicitar por WhatsApp</span></a>
+          </section>
         </div>
 
         <!-- Solo los PAGOS del cliente (compras, suscripciones y recargas),
@@ -1002,7 +995,7 @@
 <script src="js/shared/vehicles.js?v=1"></script>
 <script src="js/shared/recent-results.js?v=2"></script>
 <script src="js/nueva/recientes.js?v=3"></script>
-<script src="js/nueva/pantallas.js?v=44"></script>
+<script src="js/nueva/pantallas.js?v=45"></script>
 <script src="js/nueva/nombres.js?v=2"></script>
 <script src="js/nueva/servicios.js?v=17"></script>
 
