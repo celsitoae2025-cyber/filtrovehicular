@@ -159,7 +159,7 @@ body.nv-body #nvApp .nv-catalogo-filas {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 238px), 1fr));
   gap: clamp(8px, 1vw, 14px);
 }
-body.nv-body #nvApp .nv-op { border-color: var(--pl-linea) !important; padding: 14px; }
+body.nv-body #nvApp .nv-op { border-color: var(--pl-linea) !important; }
 body.nv-body #nvApp .nv-op-ico { background: var(--pl-campo); color: var(--fv-grafito); }
 body.nv-body #nvApp .nv-op:is(:hover,:focus-visible,.es-elegida) .nv-op-ico { background: var(--fv-amarillo-suave); }
 body.nv-body #nvApp .nv-op-ico svg { color: inherit; }
@@ -283,6 +283,9 @@ body.fv-pago .card .btn { background: var(--fv-amarillo) !important; border-colo
 @media (min-width: 901px) {
   body.nv-body #nvApp { --nv-lado: clamp(236px, 19vw, 292px); }
 }
+@media (min-width: 601px) {
+  body.nv-body #nvApp .nv-op { padding: 14px; }
+}
 @media (max-width: 900px) {
   body.nv-body #nvApp .nv-abajo { background: var(--fv-carbon) !important; border-color: #384147 !important; }
   body.nv-body #nvApp .nv-abajo a { color: #d1d7da !important; }
@@ -290,8 +293,17 @@ body.fv-pago .card .btn { background: var(--fv-amarillo) !important; border-colo
 }
 @media (max-width: 600px) {
   body.nv-body #nvApp .nv-explorar-cab { background-position: right center !important; }
-  body.nv-body #nvApp .nv-op { min-height: 64px; padding: 10px 12px; }
+  body.nv-body #nvApp .nv-categoria-menu > summary { min-height: 44px; padding: 5px 10px; }
+  body.nv-body #nvApp .nv-catalogo-filas { gap: 6px; }
   body.nv-body #nvApp .nv-paquetes { grid-template-columns: minmax(0,1fr); }
+  body.fv-pago .card .wa { margin-top: 8px; padding: 6px 10px; line-height: 1.4; }
+}
+@media (max-width: 600px), (max-width: 900px) and (max-height: 520px) {
+  body.nv-body #nvApp { --pl-alto-nav: calc(57px + env(safe-area-inset-bottom, 0px)); }
+  body.nv-body #nvApp .nv-barra { min-height: 56px; padding-block: 5px; }
+  body.nv-body #nvApp .nv-abajo { padding-block: 4px calc(4px + env(safe-area-inset-bottom, 0px)); }
+  body.nv-body #nvApp .nv-abajo a { min-height: 48px; padding-block: 2px; gap: 2px; }
+  body.nv-body:has(#nvApp:not([hidden])) .wa-fab { bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .nv-carga-linea::before, .nv-carga-fila::before { animation: none; }

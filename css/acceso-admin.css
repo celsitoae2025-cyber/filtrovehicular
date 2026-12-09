@@ -18,6 +18,7 @@
 .ad-acceso button:focus-visible, .ad-acceso-volver:focus-visible { outline: 2px solid #7ac943; outline-offset: 3px; }
 .ad-acceso-error { margin: 0; padding: 10px 12px; border-radius: 6px; background: #fff3f1; color: #a52a20; font-size: 12px; line-height: 1.5; }
 .ad-acceso-volver { display: block; margin-top: 20px; color: #656b67; font-size: 12px; text-align: center; text-underline-offset: 3px; }
+@media (max-width: 600px) { .ad-acceso button { min-height: 44px; padding-block: 7px; } }
 @media (max-width: 480px) { .ad-acceso { padding: 16px; } .ad-acceso-card { padding: 24px; } }
 @layer fv-componentes-internos {
   #adminLogin :is(h1,.fv-wordmark) { font-size: var(--fv-letra-titulo) !important; }

@@ -213,6 +213,31 @@ body.fv-admin #adminApp .avc-plantillas { grid-template-columns: repeat(auto-fil
   body.fv-admin #adminApp .ad-filtros { position: static; }
   body.fv-admin #adminApp .ad-filtros-panel { width: 100%; }
 }
+@media (max-width: 600px), (max-width: 900px) and (max-height: 520px) {
+  body.fv-admin #adminApp { --ad-cab: 56px; }
+  body.fv-admin #adminApp .ad-cab { min-height: 56px; padding-block: 5px; }
+  body.fv-admin #adminApp .cell-actions { width: max-content; margin-inline-start: auto; align-items: center; }
+  body.fv-admin #adminApp .cell-actions > button { flex: none; white-space: nowrap; }
+  body.fv-admin #adminApp .ad-herramientas { width: 100%; }
+  body.fv-admin #adminApp .ad-herramientas > select { flex: 1 1 8rem; }
+  body.fv-admin #adminApp :is(.ad-herramientas, .form-actions, .form-buttons, .bc-form-footer, .cartel-acciones) {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  body.fv-admin #adminApp :is(.ad-herramientas, .form-actions, .form-buttons, .bc-form-footer, .cartel-acciones) > button,
+  body.fv-admin .modal-footer > button {
+    flex: 0 1 auto;
+    width: fit-content;
+    max-width: 100%;
+  }
+  body.fv-admin #userDetailModal .modal-footer { justify-content: flex-start; gap: 6px; }
+  body.fv-admin #userDetailModal .modal-footer > :first-child { margin-inline-end: 0; }
+  body.fv-admin #adminApp .ad-dato-opcional > summary { min-height: 44px; padding-block: 9px; }
+  body.fv-admin #adminApp #adminView-dashboard button.ad-cifra { padding-block: 8px; }
+  body.fv-admin #adminApp .avc-plantilla { padding: 8px 12px; }
+  body.fv-admin #adminApp .avc-plantilla-etq { margin-bottom: 2px; }
+  body.fv-admin #adminApp .avc-plantilla-msg { margin-top: 2px; line-height: 1.4; }
+}
 @media (max-width: 360px) {
   body.fv-admin #adminApp { --ad-margen: 12px; }
   body.fv-admin #adminApp :is(.ad-cab-izq, .ad-cab-dcha) { gap: 5px; }

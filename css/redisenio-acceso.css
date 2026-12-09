@@ -566,7 +566,13 @@ body.auth-locked:has(#nvPuerta.es-encima:not([hidden])) :is(.wa-fab, .wa-menu, .
     outline-color: var(--puerta-amarillo);
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 600px) {
+  #nvPuerta:not(.es-encima) #nvPortadaPlaca,
+  #nvPuerta:not(.es-encima) :is(.nv-portada .nv-portada-filtrar, .nv-portada-plan-boton),
+  #nvPuerta:not(.es-encima) #nvAuthShell .nv-cta { min-height: 44px; padding-block: 6px; }
+  #nvPuerta:not(.es-encima) :is(.nv-portada .nv-portada-filtrar, .nv-portada-plan-boton) { gap: 6px; padding-inline: 10px; }
+}
+@media (max-width: 440px) {
   #nvPuerta:not(.es-encima) .nv-footer-links {
     gap: 0 8px;
     text-align: center;
