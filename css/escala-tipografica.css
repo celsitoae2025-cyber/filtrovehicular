@@ -4,6 +4,13 @@
   --fv-letra-base: 1rem;
   --fv-letra-titulo: 1.5rem;
 }
+@media screen and (max-width: 600px), screen and (max-width: 960px) and (max-height: 520px) {
+  :root {
+    --fv-letra-auxiliar: .8125rem;
+    --fv-letra-base: .9375rem;
+    --fv-letra-titulo: 1.25rem;
+  }
+}
 
 /* Los componentes internos asignan estos mismos tamaños a sus roles específicos.
    El resto de la interfaz, incluidos los diálogos dinámicos, hereda esta escala. */

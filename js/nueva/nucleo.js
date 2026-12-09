@@ -212,7 +212,7 @@
     inicio.hidden = enCatalogo;
     if (pantallaDelHash() === 'consultar') {
       var nombre = enCatalogo && NV.nombreCategoriaActiva ? NV.nombreCategoriaActiva() : 'Consultar';
-      if (seleccion && !seleccion.hidden) nombre = $('nvSeleccionNombre').textContent || nombre;
+      if (!enCatalogo && seleccion) nombre = $('nvSeleccionNombre').textContent || nombre;
       $('nvTitulo').textContent = nombre;
     }
     if (NV.actualizarBusquedaCatalogo) NV.actualizarBusquedaCatalogo(enCatalogo);

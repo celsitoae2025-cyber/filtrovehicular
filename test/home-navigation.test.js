@@ -81,6 +81,10 @@ test('el encabezado alterna entre categoría, consulta seleccionada y pantalla',
   assert.equal(elements.nvTitulo.textContent, 'Familia');
   NV.mostrarBuscador({ nombre: 'Árbol Genealógico', precio_venta: 5 });
   assert.equal(elements.nvTitulo.textContent, 'Árbol Genealógico');
+  elements.nvConsultaSeleccion.hidden = true;
+  elements['filter-result'].hidden = false;
+  NV.actualizarInicio();
+  assert.equal(elements.nvTitulo.textContent, 'Árbol Genealógico');
   NV.volverAlCatalogo();
   assert.equal(elements.nvTitulo.textContent, 'Familia');
   NV.ir('pagos');

@@ -69,11 +69,11 @@
 <link rel="stylesheet" href="css/puerta-entrada.css?v=30">
 <link rel="stylesheet" href="css/sistema-visual.css?v=11">
 <link rel="stylesheet" href="css/interfaz-tipografia.css?v=24">
-<link rel="stylesheet" href="css/plataforma.css?v=45">
+<link rel="stylesheet" href="css/plataforma.css?v=46">
 <link rel="stylesheet" href="css/resultados-texto.css?v=4">
-<link rel="stylesheet" href="css/redisenio-acceso.css?v=29">
-<link rel="stylesheet" href="css/interior-cliente.css?v=6">
-<link rel="stylesheet" href="css/escala-tipografica.css?v=1">
+<link rel="stylesheet" href="css/redisenio-acceso.css?v=30">
+<link rel="stylesheet" href="css/interior-cliente.css?v=7">
+<link rel="stylesheet" href="css/escala-tipografica.css?v=2">
 </head>
 <body class="nv-body">
 <div id="nvCargaInicial" class="nv-carga-inicial" role="status" aria-live="polite">
@@ -751,15 +751,25 @@
           </div>
         </header>
 
-        <div class="nv-compra-opciones">
-          <section class="nv-compra-seccion" aria-labelledby="nvPaquetesTitulo">
-            <div class="nv-compra-seccion-cab"><h3 id="nvPaquetesTitulo">Paquetes disponibles</h3></div>
-            <ul class="nv-paquetes" id="nvPaquetes" aria-labelledby="nvPaquetesTitulo"></ul>
+        <form class="nv-compra-form" id="nvCompraForm">
+          <fieldset class="nv-compra-selector" id="nvCompraSelector">
+            <legend>Elige tu paquete</legend>
+            <div class="nv-paquetes" id="nvPaquetes"></div>
+          </fieldset>
+          <section class="nv-compra-resumen" aria-labelledby="nvResumenCompraTitulo">
+            <h3 id="nvResumenCompraTitulo">Resumen de compra</h3>
+            <div class="nv-compra-importes" aria-live="polite" aria-atomic="true">
+              <p><span>Créditos a recibir</span><strong id="nvCompraCreditos">—</strong></p>
+              <p><span>Total a pagar</span><strong id="nvCompraTotal">—</strong></p>
+            </div>
+            <button class="nv-cta" type="submit" id="nvPagar" disabled>Pagar con Mercado Pago</button>
             <p class="nv-carga-fila" id="nvCompraEspera" role="status" hidden>Abriendo el pago en Mercado Pago…</p>
           </section>
+        </form>
 
-          <section class="nv-libre" aria-labelledby="nvPersonalizadaTitulo">
-            <div class="nv-libre-cab"><h3 id="nvPersonalizadaTitulo">Recarga personalizada</h3></div>
+        <details class="nv-libre">
+          <summary><span>Recarga personalizada</span><small>Desde 400 créditos</small></summary>
+          <div class="nv-libre-contenido">
             <label class="nv-libre-campo" for="nvLibreCreditos">
               <span>Cantidad de créditos</span>
               <input class="nv-campo nv-campo-chico" id="nvLibreCreditos" type="number" min="400" step="10" inputmode="numeric" placeholder="Ej.: 500" aria-describedby="nvLibreAyuda">
@@ -767,8 +777,8 @@
             <small id="nvLibreAyuda" aria-live="polite">Mínimo 400, en múltiplos de 10.</small>
             <div class="nv-libre-resumen"><span>Total estimado</span><strong id="nvLibreTotal" aria-live="polite">S/ 0.00</strong></div>
             <a class="nv-cta nv-cta-chica es-inactivo" id="nvLibreIr" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>Solicitar por WhatsApp</span></a>
-          </section>
-        </div>
+          </div>
+        </details>
 
         <!-- Solo los PAGOS del cliente (compras, suscripciones y recargas),
              plegados: se abren con el botón. Las consultas gastadas no van
@@ -948,7 +958,7 @@
 <script src="js/shared/auth.js?v=28"></script>
 <script src="js/shared/turnstile.js?v=11"></script>
 <script src="js/shared/interior-icons.js?v=3"></script>
-<script src="js/nueva/nucleo.js?v=35"></script>
+<script src="js/nueva/nucleo.js?v=36"></script>
 <script src="js/nueva/acceso.js?v=35"></script>
 <script src="js/nueva/galeria-portada.js?v=4"></script>
 <script src="js/shared/credit-packages.js?v=1"></script>
@@ -995,7 +1005,7 @@
 <script src="js/shared/vehicles.js?v=1"></script>
 <script src="js/shared/recent-results.js?v=2"></script>
 <script src="js/nueva/recientes.js?v=3"></script>
-<script src="js/nueva/pantallas.js?v=45"></script>
+<script src="js/nueva/pantallas.js?v=46"></script>
 <script src="js/nueva/nombres.js?v=2"></script>
 <script src="js/nueva/servicios.js?v=17"></script>
 

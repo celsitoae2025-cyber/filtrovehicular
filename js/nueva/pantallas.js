@@ -833,26 +833,41 @@
 
   function pintarPaquetes() {
     var mejor = PAQUETES.reduce(function (a, b) { return (b.precio / b.creditos) < (a.precio / a.creditos) ? b : a; });
-    $('nvPaquetes').innerHTML = PAQUETES.map(function (p) {
-      var es = p === mejor;
-      return '<li class="nv-paq">' +
-        '<div class="nv-paq-cred"><strong>' + NV.numero(p.creditos) + ' créditos</strong>' +
-          (es ? '<small class="nv-paq-mejor">Mejor precio</small>' : '') + '</div>' +
-        '<div class="nv-paq-precio"><span>' + NV.soles(p.precio) + '</span>' +
-          '<small>' + NV.soles(p.precio / p.creditos * 100) + ' por 100 créditos</small></div>' +
-        '<button type="button" class="nv-cta nv-cta-chica" data-plan="' + p.id +
-          '" aria-label="Comprar ' + NV.numero(p.creditos) + ' créditos por ' + NV.soles(p.precio) + '"><span>Comprar</span></button>' +
-      '</li>';
+    $('nvPaquetes').innerHTML = PAQUETES.map(function (p, index) {
+      return '<label class="nv-paquete">' +
+        '<input type="radio" name="paquete" value="' + p.id + '"' + (index === 0 ? ' checked' : '') + ' required>' +
+        '<strong>' + NV.numero(p.creditos) + ' créditos</strong>' +
+        '<span class="nv-paquete-precio">' + NV.soles(p.precio) +
+          (p === mejor ? ' <small class="nv-paquete-ventaja">Mejor precio</small>' : '') + '</span>' +
+        '<small>' + NV.soles(p.precio / p.creditos * 100) + ' por 100 créditos</small></label>';
     }).join('');
+    actualizarResumenCompra();
   }
 
-  async function comprar(planId, boton) {
-    var original = boton.innerHTML;
-    var botones = $('nvPaquetes').querySelectorAll('[data-plan]');
-    botones.forEach(function (b) { b.disabled = true; });
+  function actualizarResumenCompra() {
+    var planId = $('nvCompraForm').elements.paquete.value;
+    var plan = PAQUETES.find(function (p) { return p.id === planId; });
+    $('nvCompraCreditos').textContent = plan ? NV.numero(plan.creditos) : '—';
+    $('nvCompraTotal').textContent = plan ? NV.soles(plan.precio) : '—';
+    $('nvPagar').disabled = !plan;
+  }
+
+  function restaurarCompra() {
+    $('nvCompraSelector').disabled = false;
+    $('nvCompraEspera').hidden = true;
+    $('nvPagar').removeAttribute('aria-busy');
+    actualizarResumenCompra();
+  }
+
+  async function comprar(e) {
+    e.preventDefault();
+    var boton = $('nvPagar');
+    if (boton.disabled) return;
+    var planId = $('nvCompraForm').elements.paquete.value;
+    $('nvCompraSelector').disabled = true;
+    boton.disabled = true;
     $('nvCompraEspera').hidden = false;
     boton.setAttribute('aria-busy', 'true');
-    boton.textContent = 'Abriendo…';
     try {
       var res = await sb().functions.invoke('crear-preferencia', { body: { plan_id: planId } });
       if (res.error) throw res.error;
@@ -862,12 +877,8 @@
       window.location.href = url;
     } catch (e) {
       console.error('[pagos]', e);
-      botones.forEach(function (b) { b.disabled = false; });
-      boton.innerHTML = original;
+      restaurarCompra();
       C.toast({ type: 'error', title: 'No se pudo abrir el pago', message: 'Inténtalo de nuevo.' });
-    } finally {
-      $('nvCompraEspera').hidden = true;
-      boton.removeAttribute('aria-busy');
     }
   }
 
@@ -996,9 +1007,10 @@
 
   function arrancarPagos() {
     pintarPaquetes();
-    $('nvPaquetes').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-plan]');
-      if (b && !b.disabled) comprar(b.dataset.plan, b);
+    $('nvPaquetes').addEventListener('change', actualizarResumenCompra);
+    $('nvCompraForm').addEventListener('submit', comprar);
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) restaurarCompra();
     });
     $('nvPagosHechos').addEventListener('toggle', function () {
       $('nvPagosBoton').textContent = this.open ? 'Ocultar' : 'Ver pagos';

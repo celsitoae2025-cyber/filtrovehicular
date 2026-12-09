@@ -106,8 +106,13 @@ body.nv-body #nvApp .nv-barra .nv-inicio svg { width: 16px; height: 16px; fill: 
 body.nv-body #nvApp .nv-barra .nv-avatar { flex: none; }
 body.nv-body #nvApp .nv-barra .nv-barra-titulo { text-align: center; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
 body.nv-body #nvApp #nvTitulo:focus-visible { outline: none; text-decoration: underline; text-decoration-color: #89939b; text-underline-offset: .2em; }
-body.nv-body #nvApp .nv-barra .nv-comprar { width: 44px; height: 44px; }
-body.nv-body #nvApp .nv-barra .nv-comprar-icono { width: 21px; height: 21px; }
+body.nv-body #nvApp .nv-barra .nv-comprar {
+  box-sizing: border-box;
+  width: 44px; height: 44px;
+}
+body.nv-body #nvApp .nv-barra .nv-comprar-icono { width: 17px; height: 17px; }
+body.nv-body #nvApp:has([data-pantalla=consultar]:not([hidden]) :is(#nvConsultaSeleccion, #filter-result):not([hidden])) #nvTitulo,
+body.nv-body #nvApp #nvSeleccionNombre { text-transform: uppercase; }
 #nvApp .nv-boton-menu {
   display: inline-grid;
   place-items: center;
@@ -172,7 +177,12 @@ body.nv-body #nvApp .nv-reporte .nv-reporte-ico { background: var(--fv-amarillo)
 body.nv-body #nvApp .nv-reporte > span { color: var(--pl-secundario) !important; }
 @layer fv-componentes-internos {
   #nvApp .nv-barra .nv-barra-titulo { font-size: var(--pl-texto-auxiliar) !important; font-weight: 400 !important; letter-spacing: normal; }
-  #nvApp .nv-barra .nv-comprar { padding-inline: 0 !important; min-width: 44px !important; }
+  #nvApp .nv-barra .nv-comprar {
+    padding-inline: 0 !important;
+    min-width: 44px !important;
+    border: 4px solid transparent !important;
+    background-clip: padding-box !important;
+  }
   #nvApp #nvCatalogoInfo, #nvApp .nv-panel-perfil span:not(.nv-panel-iniciales), #nvApp .nv-panel-saldo > span, #nvApp .nv-panel-cuenta .nv-lado-titulo { font-size: var(--pl-texto-auxiliar) !important; }
   #nvApp .nv-panel-saldo strong, #nvApp .nv-panel-recargar span { font-size: var(--pl-texto-base) !important; }
   #nvApp .nv-marca .fv-wordmark { font-size: var(--pl-texto-base) !important; }
@@ -253,10 +263,9 @@ body.nv-body #nvApp .nv-compra-intro { padding: 14px var(--nv-compra-margen); }
 body.nv-body #nvApp .nv-compra-saldo { background: transparent !important; }
 body.nv-body #nvApp .nv-compra-saldo :is(span,small) { color: #e3e7e9 !important; }
 body.nv-body #nvApp .nv-compra-saldo strong { color: var(--fv-amarillo) !important; }
-body.nv-body #nvApp .nv-paq-mejor { max-width: 100%; white-space: normal; background: var(--pl-campo) !important; color: var(--pl-tinta) !important; }
 @layer fv-componentes-internos {
-  #nvApp .nv-paquetes .nv-paq { border-radius: 0 !important; }
-  #nvApp .nv-paq-cred strong, #nvApp .nv-paq-precio > span { font-size: var(--pl-texto-base) !important; font-variant-numeric: tabular-nums; }
+  #nvApp .nv-paquete > strong, #nvApp .nv-paquete-precio { font-size: var(--pl-texto-base) !important; font-variant-numeric: tabular-nums; }
+  #nvApp #nvCompraTotal { font-size: var(--pl-texto-titulo) !important; font-variant-numeric: tabular-nums; }
 }
 body.nv-body #nvApp .nv-saldo-card .nv-saldo-importe strong,
 body.nv-body #nvApp .nv-saldo-card .nv-saldo-accion { color: var(--fv-amarillo) !important; }
@@ -281,7 +290,19 @@ body.fv-pago .card .btn { background: var(--fv-amarillo) !important; border-colo
   body.nv-body #nvApp .nv-abajo a.es-activo { color: var(--fv-amarillo) !important; background: var(--fv-grafito) !important; }
 }
 @media (max-width: 600px) {
-  body.nv-body #nvApp .nv-explorar-cab { background-position: right center !important; }
+  body.nv-body #nvApp .nv-explorar-cab {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas: "texto foto" "menu menu";
+    align-items: center;
+    padding: 14px;
+    background: var(--fv-carbon) !important;
+  }
+  body.nv-body #nvApp .nv-explorar-cab::before {
+    content: ""; grid-area: foto; align-self: stretch; min-height: 112px;
+    border-radius: 6px; background: url("../assets/landing/escaner-3d-movil.jpg") center 44% / cover no-repeat;
+  }
+  body.nv-body #nvApp .nv-catalogo-intro { grid-area: texto; }
+  body.nv-body #nvApp .nv-explorar-cab .nv-categoria-menu { grid-area: menu; }
   body.nv-body #nvApp .nv-categoria-menu > summary { min-height: 44px; padding: 5px 10px; }
   body.nv-body #nvApp .nv-catalogo-filas { gap: 6px; }
   body.fv-pago .card .wa { margin-top: 8px; padding: 6px 10px; line-height: 1.4; }
