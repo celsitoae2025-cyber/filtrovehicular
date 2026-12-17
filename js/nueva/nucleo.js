@@ -17,7 +17,7 @@
   var C = window.Consultia = window.Consultia || {};
   var NV = C.NV = C.NV || {};
 
-  C.WHATSAPP_NUMBER = C.WHATSAPP_NUMBER || '51932465820';
+  C.WHATSAPP_NUMBER = C.WHATSAPP_NUMBER || '51900668958';
   /* El saludo con que empiezan los mensajes a WhatsApp (soporte y aviso
      a clientes lo usan). */
   C.greeting = C.greeting || function () {
